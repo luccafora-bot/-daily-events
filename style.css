@@ -170,3 +170,6 @@ footer p { margin: 4px 0; }
 .date-selector label{color:var(--ink);font:600 12px/1.5 Arial,sans-serif;letter-spacing:.04em}
 .date-selector input{max-width:100%;padding:11px 14px;border:1px solid #b9ad99;border-radius:3px;background:#fffefa;color:var(--ink);font:16px Arial,sans-serif}
 .date-selector input:focus{outline:2px solid var(--accent);outline-offset:2px}
+
+.lunar-subtitle{margin:8px 0 0;color:#d6b9a5;font:italic 16px/1.4 Georgia,serif;letter-spacing:.08em}
+.flamen-announcement{border-top-color:#a47a35}.flamen-announcement .eyebrow{color:#98702c}
