@@ -340,8 +340,8 @@ async function showEvents(todayKey, lunar) {
   }
 }
 
-function render() {
-  const now = new Date();
+function render(selectedDate = new Date()) {
+  const now = selectedDate;
   const todayKey = zonedDateKey(now);
   const lunar = getLunarYearInfo(now);
   const index = Math.min(lunar.index, MONTH_NAMES.length) - 1;
@@ -358,8 +358,24 @@ function render() {
   showEvents(todayKey, lunar);
 }
 
+const daySelector = document.getElementById("day-selector");
+const initialDate = new Date();
+daySelector.value = zonedDateKey(initialDate);
+daySelector.addEventListener("change", () => {
+  if (!daySelector.value) return;
+  const [year, month, day] = daySelector.value.split("-").map(Number);
+  const selectedDate = new Date(Date.UTC(year, month - 1, day, 12));
+  try {
+    render(selectedDate);
+  } catch (error) {
+    console.error(error);
+    document.getElementById("lunar-month").textContent = "Calendario non disponibile";
+    document.getElementById("lunar-range").textContent = "Si è verificato un errore nel calcolo astronomico.";
+  }
+});
+
 try {
-  render();
+  render(initialDate);
 } catch (error) {
   console.error(error);
   document.getElementById("lunar-month").textContent = "Calendario non disponibile";
