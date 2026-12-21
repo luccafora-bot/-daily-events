@@ -1,0 +1,248 @@
+"use strict";
+
+const TIME_ZONE = "Europe/Zurich";
+const MONTH_NAMES = [
+  "Prima Luna", "Seconda Luna", "Terza Luna", "Quarta Luna",
+  "Quinta Luna", "Sesta Luna", "Settima Luna", "Ottava Luna",
+  "Nona Luna", "Decima Luna", "Undicesima Luna", "Dodicesima Luna",
+  "Tredicesima Luna"
+];
+
+const EQUINOX_TERMS = [
+  [485,324.96,1934.136],[203,337.23,32964.467],
+  [199,342.08,20.186],[182,27.85,445267.112],
+  [156,73.14,45036.886],[136,171.52,22518.443],
+  [77,222.54,65928.934],[74,296.72,3034.906],
+  [70,243.58,9037.513],[58,119.81,33718.147],
+  [52,297.17,150.678],[50,21.02,2281.226],
+  [45,247.54,29929.562],[44,325.15,31555.956],
+  [29,60.93,4443.417],[18,155.12,67555.328],
+  [17,288.79,4562.452],[16,198.04,62894.029],
+  [14,199.76,31436.921],[12,95.39,14577.848],
+  [12,287.11,31931.756],[12,320.81,34777.259],
+  [9,227.73,1222.114],[8,15.45,16859.074]
+];
+
+const rad = degrees => degrees * Math.PI / 180;
+const sinDeg = degrees => Math.sin(rad(degrees));
+
+function deltaTSeconds(year) {
+  const t = year - 2000;
+  if (year < 2005) return 63.86 + 0.3345 * t - 0.060374 * t*t + 0.0017275*t**3;
+  if (year < 2050) return 62.92 + 0.32217*t + 0.005589*t*t;
+  if (year < 2150) return -20 + 32 * Math.pow((year - 1820) / 100, 2) - 0.5628 * (2150 - year);
+  const u = (year - 1820) / 100;
+  return -20 + 32 * u*u;
+}
+
+// March equinox, Meeus, Astronomical Algorithms, chapter 27.
+// Returns Julian Ephemeris Day (Terrestrial Time).
+function marchEquinoxJDE(year) {
+  const y = (year - 2000) / 1000;
+  const base = 2451623.80984 + 365242.37404*y + 0.05169*y*y
+    - 0.00411*y**3 - 0.00057*y**4;
+  const t = (year - 2000) / 1000;
+  const w = 35999.373*t - 2.47;
+  const lambda = 1 + 0.0334*Math.cos(rad(w)) + 0.0007*Math.cos(rad(2*w));
+  const periodic = EQUINOX_TERMS.reduce((sum, term) =>
+    sum + term[0] * Math.cos(rad(term[1] + term[2]*t)), 0);
+  return base + lambda * periodic / 100000;
+}
+
+function jdeToUtcDate(jde, approximateYear) {
+  const utcJd = jde - deltaTSeconds(approximateYear) / 86400;
+  return new Date((utcJd - 2440587.5) * 86400000);
+}
+
+// True new moon (conjunction), Meeus, Astronomical Algorithms, chapter 49.
+// k is an integer for a new moon; result is Julian Ephemeris Day (TT).
+function newMoonJDE(k) {
+  const T = k / 1236.85;
+  const T2 = T*T, T3 = T2*T, T4 = T3*T;
+  const E = 1 - 0.002516*T - 0.0000074*T2;
+  const M = 2.5534 + 29.10535670*k - 0.0000014*T2 - 0.00000011*T3;
+  const Mp = 201.5643 + 385.81693528*k + 0.0107582*T2 + 0.00001238*T3 - 0.000000058*T4;
+  const F = 160.7108 + 390.67050284*k - 0.0016118*T2 - 0.00000227*T3 + 0.000000011*T4;
+  const omega = 124.7746 - 1.56375588*k + 0.0020672*T2 + 0.00000215*T3;
+
+  let correction =
+    -0.40720*sinDeg(Mp) + 0.17241*E*sinDeg(M) +
+    0.01608*sinDeg(2*Mp) + 0.01039*sinDeg(2*F) +
+    0.00739*E*sinDeg(Mp-M) - 0.00514*E*sinDeg(Mp+M) +
+    0.00208*E*E*sinDeg(2*M) - 0.00111*sinDeg(Mp-2*F) -
+    0.00057*sinDeg(Mp+2*F) + 0.00056*E*sinDeg(2*Mp+M) -
+    0.00042*sinDeg(3*Mp) + 0.00042*E*sinDeg(M+2*F) +
+    0.00038*E*sinDeg(M-2*F) - 0.00024*E*sinDeg(2*Mp-M) -
+    0.00017*sinDeg(omega) - 0.00007*sinDeg(Mp+2*M) +
+    0.00004*sinDeg(2*Mp-2*F) + 0.00004*sinDeg(3*M) +
+    0.00003*sinDeg(Mp+M-2*F) + 0.00003*sinDeg(2*Mp+2*F) -
+    0.00003*sinDeg(Mp+M+2*F) + 0.00003*sinDeg(Mp-M+2*F) -
+    0.00002*sinDeg(Mp-M-2*F) - 0.00002*sinDeg(3*Mp+M) +
+    0.00002*sinDeg(4*Mp);
+
+  const extra = [
+    [299.77,0.107408,-0.009173,0.000325],
+    [251.88,0.016321,0,0.000165],
+    [251.83,26.651886,0,0.000164],
+    [349.42,36.412478,0,0.000126],
+    [84.66,18.206239,0,0.000110],
+    [141.74,53.303771,0,0.000062],
+    [207.14,2.453732,0,0.000060],
+    [154.84,7.306860,0,0.000056],
+    [34.52,27.261239,0,0.000047],
+    [207.19,0.121824,0,0.000042],
+    [291.34,1.844379,0,0.000040],
+    [161.72,24.198154,0,0.000037],
+    [239.56,25.513099,0,0.000035],
+    [331.55,3.592518,0,0.000023]
+  ];
+  for (const [a,b,c,amplitude] of extra) {
+    correction += amplitude * sinDeg(a + b*k + c*T2);
+  }
+
+  return 2451550.09766 + 29.530588861*k + 0.00015437*T2
+    - 0.000000150*T3 + 0.00000000073*T4 + correction;
+}
+
+function zonedDateKey(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const get = type => parts.find(part => part.type === type).value;
+  return get("year") + "-" + get("month") + "-" + get("day");
+}
+
+function dateAtZurichMidnight(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month-1, day, 12));
+}
+
+function conjunctionsNear(year) {
+  const list = [];
+  const firstK = Math.floor((year - 2000) * 12.3685) - 3;
+  const lastK = firstK + 20;
+  for (let k = firstK; k <= lastK; k++) {
+    const jde = newMoonJDE(k);
+    const date = jdeToUtcDate(jde, year);
+    list.push({ date, key: zonedDateKey(date) });
+  }
+  return list.sort((a,b) => a.date - b.date);
+}
+
+function getLunarYearInfo(today) {
+  const year = Number(new Intl.DateTimeFormat("en", {
+    timeZone: TIME_ZONE, year: "numeric"
+  }).format(today));
+  const equinox = jdeToUtcDate(marchEquinoxJDE(year), year);
+  const moons = conjunctionsNear(year);
+  const startIndex = moons.findIndex(moon => moon.date > equinox);
+  if (startIndex < 0) throw new Error("Impossibile individuare il primo novilunio dopo l'equinozio.");
+  const starts = moons.slice(startIndex);
+  const todayKey = zonedDateKey(today);
+
+  let monthIndex = -1;
+  for (let i = 0; i < starts.length; i++) {
+    if (starts[i].key <= todayKey) monthIndex = i;
+    else break;
+  }
+
+  if (monthIndex < 0) {
+    const previousYearMoons = conjunctionsNear(year - 1);
+    const previousEquinox = jdeToUtcDate(marchEquinoxJDE(year - 1), year - 1);
+    const previousStartIndex = previousYearMoons.findIndex(moon => moon.date > previousEquinox);
+    const previousStarts = previousYearMoons.slice(previousStartIndex);
+    for (let i = 0; i < previousStarts.length; i++) {
+      if (previousStarts[i].key <= todayKey) monthIndex = i;
+      else break;
+    }
+    if (monthIndex >= 0) {
+      return { index: monthIndex + 1, start: previousStarts[monthIndex], end: previousStarts[monthIndex+1] || null };
+    }
+  }
+
+  if (monthIndex < 0) throw new Error("Non è stato possibile determinare la Luna corrente.");
+  return { index: monthIndex + 1, start: starts[monthIndex], end: starts[monthIndex+1] || null };
+}
+
+function formatGregorianDate(date) {
+  return new Intl.DateTimeFormat("it-CH", {
+    timeZone: TIME_ZONE, day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+}
+
+function formatWeekday(date) {
+  return new Intl.DateTimeFormat("it-CH", {
+    timeZone: TIME_ZONE, weekday: "long"
+  }).format(date);
+}
+
+function formatShortDate(date) {
+  return new Intl.DateTimeFormat("it-CH", {
+    timeZone: TIME_ZONE, day: "numeric", month: "long"
+  }).format(date);
+}
+
+async function showEvents(todayKey) {
+  const container = document.getElementById("events-container");
+  try {
+    const response = await fetch("events.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Archivio eventi non disponibile.");
+    const events = await response.json();
+    const todaysEvents = events.filter(event => event.date === todayKey);
+
+    container.replaceChildren();
+    if (todaysEvents.length === 0) {
+      const message = document.createElement("p");
+      message.className = "empty-state";
+      message.textContent = "Nessun evento registrato per oggi. Puoi aggiungere eventi nel file events.json.";
+      container.append(message);
+      return;
+    }
+
+    for (const event of todaysEvents) {
+      const card = document.createElement("article");
+      card.className = "event-card";
+      const category = document.createElement("p");
+      category.className = "event-date";
+      category.textContent = event.category || "EVENTO";
+      const title = document.createElement("h3");
+      title.textContent = event.title || "Evento senza titolo";
+      card.append(category, title);
+      if (event.description) {
+        const description = document.createElement("p");
+        description.textContent = event.description;
+        card.append(description);
+      }
+      container.append(card);
+    }
+  } catch (error) {
+    container.innerHTML = '<p class="empty-state error-state">Non riesco a caricare l’archivio degli eventi. Controlla events.json.</p>';
+    console.error(error);
+  }
+}
+
+function render() {
+  const now = new Date();
+  const todayKey = zonedDateKey(now);
+  const lunar = getLunarYearInfo(now);
+  const index = Math.min(lunar.index, MONTH_NAMES.length) - 1;
+
+  document.getElementById("gregorian-date").textContent =
+    "Calendario gregoriano · " + formatGregorianDate(now);
+  document.getElementById("weekday").textContent = formatWeekday(now);
+  document.getElementById("lunar-month").textContent =
+    MONTH_NAMES[index] || (lunar.index + "ª Luna");
+  document.getElementById("lunar-range").textContent = lunar.end
+    ? "Dal " + formatShortDate(lunar.start.date) + " al giorno prima del " + formatShortDate(lunar.end.date)
+    : "Lunazione corrente";
+
+  showEvents(todayKey);
+}
+
+try {
+  render();
+} catch (error) {
+  console.error(error);
+  document.getElementById("lunar-month").textContent = "Calendario non disponibile";
+  document.getElementById("lunar-range").textContent = "Si è verificato un errore nel calcolo astronomico.";
+}
