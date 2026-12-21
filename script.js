@@ -7,7 +7,7 @@ const MONTH_NAMES = [
   "Nona Luna", "Decima Luna", "Undicesima Luna", "Dodicesima Luna",
   "Tredicesima Luna"
 ];
-const LUNAR_SUBTITLES = {1:"Martius",2:"Aprilis",3:"Maius",4:"Quintilis",5:"Sextilis",7:"September",8:"October",9:"November",10:"December",11:"Ianuarius",12:"Februarius",13:"Mercedonius"};
+const LUNAR_SUBTITLES = {1:"Martius",2:"Aprilis",3:"Maius",4:"Iunius",5:"Quintilis",6:"Sextilis",7:"September",8:"October",9:"November",10:"December",11:"Ianuarius",12:"Februarius",13:"Mercedonius"};
 
 const EQUINOX_TERMS = [
   [485,324.96,1934.136],[203,337.23,32964.467],
