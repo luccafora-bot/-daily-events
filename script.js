@@ -171,9 +171,41 @@ function formatGregorianDate(date) {
 }
 
 function formatWeekday(date) {
-  return new Intl.DateTimeFormat("it-CH", {
-    timeZone: TIME_ZONE, weekday: "long"
-  }).format(date);
+  const weekday = new Intl.DateTimeFormat("it-CH", { timeZone: TIME_ZONE, weekday: "long" }).format(date);
+  if (weekday === "sabato") return "saturdì";
+  if (weekday === "domenica") return "soledì";
+  return weekday;
+}
+
+function toRoman(number) {
+  const values = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+  let n = Math.max(1, Math.floor(number)), result = "";
+  for (const [value, numeral] of values) while (n >= value) { result += numeral; n -= value; }
+  return result;
+}
+function lunarDayNumber(todayKey, startKey) {
+  return Math.max(1, Math.round((parseEventDate(todayKey) - parseEventDate(startKey)) / 86400000) + 1);
+}
+function renderLunarAnnouncement(lunar, events) {
+  const section = document.getElementById("lunar-announcement"), list = document.getElementById("lunar-events");
+  const endKey = lunar.end ? lunar.end.key : "9999-12-31";
+  const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
+  document.getElementById("juno-blessing").textContent =
+    "In nome di Iuno, custode del matrimonio e della fecondità, il pontefice saluta questa " +
+    MONTH_NAMES[Math.min(lunar.index, MONTH_NAMES.length) - 1] +
+    " e ne proclama i giorni notevoli. Che la dea ne accompagni il corso.";
+  list.replaceChildren();
+  if (!cycleEvents.length) {
+    const note = document.createElement("p"); note.className = "empty-state";
+    note.textContent = "Gli eventi di questa lunazione non sono ancora presenti nell’archivio."; list.append(note);
+  } else cycleEvents.forEach(event => {
+    const item = document.createElement("p"); item.className = "lunar-event";
+    const date = document.createElement("strong");
+    date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+    const title = document.createElement("span"); title.textContent = event.title;
+    item.append(date, title); list.append(item);
+  });
+  section.hidden = false;
 }
 
 function formatShortDate(date) {
@@ -260,7 +292,7 @@ function containerSafeSource(card, event) {
   card.append(source);
 }
 
-async function showEvents(todayKey) {
+async function showEvents(todayKey, lunar) {
   const todayContainer = document.getElementById("events-container");
   const upcomingContainer = document.getElementById("upcoming-container");
 
@@ -272,6 +304,7 @@ async function showEvents(todayKey) {
       .filter(event => /^\\d{4}-\\d{2}-\\d{2}$/.test(event.date))
       .sort((a, b) => (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00")));
 
+    renderLunarAnnouncement(lunar, sorted);
     todayContainer.replaceChildren();
     const todaysEvents = sorted.filter(event => event.date === todayKey);
     if (todaysEvents.length === 0) {
@@ -315,14 +348,14 @@ function render() {
 
   document.getElementById("gregorian-date").textContent =
     "Calendario gregoriano · " + formatGregorianDate(now);
-  document.getElementById("weekday").textContent = formatWeekday(now);
+  document.getElementById("weekday").textContent = formatWeekday(now) + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key));
   document.getElementById("lunar-month").textContent =
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-range").textContent = lunar.end
     ? "Dal " + formatShortDate(lunar.start.date) + " al giorno prima del " + formatShortDate(lunar.end.date)
     : "Lunazione corrente";
 
-  showEvents(todayKey);
+  showEvents(todayKey, lunar);
 }
 
 try {
