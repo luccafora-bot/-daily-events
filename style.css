@@ -165,3 +165,8 @@ footer p { margin: 4px 0; }
 .announcement-copy h2{margin:0 0 10px;font-size:clamp(24px,5vw,32px);font-weight:400}.juno-blessing{margin:0 0 15px;color:#51596a;line-height:1.65}
 .lunar-events{display:grid;gap:7px}.lunar-event{display:grid;grid-template-columns:125px 1fr;gap:10px;margin:0;padding-top:7px;border-top:1px solid #d9cfba;font:13px/1.5 Arial,sans-serif}.lunar-event strong{color:#7b2430;font-size:11px}
 @media(max-width:520px){.lunar-announcement{grid-template-columns:82px 1fr;gap:13px;padding:15px}.lunar-event{grid-template-columns:1fr;gap:2px}}
+
+.date-selector{display:flex;flex-direction:column;align-items:center;gap:11px;margin:36px 0 8px;padding:22px;background:#eee8d9;border:1px solid #d9cfba;text-align:center}
+.date-selector label{color:var(--ink);font:600 12px/1.5 Arial,sans-serif;letter-spacing:.04em}
+.date-selector input{max-width:100%;padding:11px 14px;border:1px solid #b9ad99;border-radius:3px;background:#fffefa;color:var(--ink);font:16px Arial,sans-serif}
+.date-selector input:focus{outline:2px solid var(--accent);outline-offset:2px}
