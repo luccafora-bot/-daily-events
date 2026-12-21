@@ -1,12 +1,13 @@
 "use strict";
 
-const TIME_ZONE = "Europe/Zurich";
+const TIME_ZONE = "Europe/Rome";
 const MONTH_NAMES = [
   "Prima Luna", "Seconda Luna", "Terza Luna", "Quarta Luna",
   "Quinta Luna", "Sesta Luna", "Settima Luna", "Ottava Luna",
   "Nona Luna", "Decima Luna", "Undicesima Luna", "Dodicesima Luna",
   "Tredicesima Luna"
 ];
+const LUNAR_SUBTITLES = {1:"Martius",2:"Aprilis",3:"Maius",4:"Quintilis",5:"Sextilis",7:"September",8:"October",9:"November",10:"December",11:"Ianuarius",12:"Februarius",13:"Mercedonius"};
 
 const EQUINOX_TERMS = [
   [485,324.96,1934.136],[203,337.23,32964.467],
@@ -190,10 +191,16 @@ function lunarDayNumber(todayKey, startKey) {
 }
 function renderLunarAnnouncement(lunar, events) {
   const section = document.getElementById("lunar-announcement"), list = document.getElementById("lunar-events");
+  const todayKey = zonedDateKey(window.currentCalendarDate || new Date());
+  const newMoon = events.find(event => event.category === "Fase lunare" && event.title.includes("Novilunio") && event.date <= todayKey && todayKey <= addDaysToKey(event.date, 1));
+  const flamenSection = document.getElementById("flamen-announcement");
+  const fullMoon = events.some(event => event.category === "Fase lunare" && event.title.includes("Plenilunio") && event.date === todayKey);
+  flamenSection.hidden = !fullMoon;
+  if (!newMoon) { section.hidden = true; return; }
   const endKey = lunar.end ? lunar.end.key : "9999-12-31";
   const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
   document.getElementById("juno-blessing").textContent =
-    "Iuno, ascolta! Il pontefice annuncia gli eventi di questa Luna.";
+    "Dalla Curia Calabra il pontefice annuncia gli eventi di questa nuova Luna:";
   list.replaceChildren();
   if (!cycleEvents.length) {
     const note = document.createElement("p"); note.className = "empty-state";
@@ -212,6 +219,10 @@ function formatShortDate(date) {
   return new Intl.DateTimeFormat("it-CH", {
     timeZone: TIME_ZONE, day: "numeric", month: "long"
   }).format(date);
+}
+
+function addDaysToKey(dateKey, days) {
+  const d = parseEventDate(dateKey); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0,10);
 }
 
 function parseEventDate(dateKey) {
@@ -274,7 +285,7 @@ function makeEventCard(event, upcoming = false) {
   }
   if (event.time) {
     const time = document.createElement("p");
-    time.textContent = "Ora svizzera: " + event.time;
+    time.textContent = "Ora di Roma: " + event.time;
     card.append(time);
   }
   containerSafeSource(card, event);
@@ -342,6 +353,7 @@ async function showEvents(todayKey, lunar) {
 
 function render(selectedDate = new Date()) {
   const now = selectedDate;
+  window.currentCalendarDate = selectedDate;
   const todayKey = zonedDateKey(now);
   const lunar = getLunarYearInfo(now);
   const index = Math.min(lunar.index, MONTH_NAMES.length) - 1;
@@ -351,8 +363,9 @@ function render(selectedDate = new Date()) {
   document.getElementById("weekday").textContent = formatWeekday(now) + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key));
   document.getElementById("lunar-month").textContent =
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
+  document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
   document.getElementById("lunar-range").textContent = lunar.end
-    ? "Dal " + formatShortDate(lunar.start.date) + " al giorno prima del " + formatShortDate(lunar.end.date)
+    ? "Dal " + formatShortDate(lunar.start.date) + " al " + formatShortDate(parseEventDate(addDaysToKey(lunar.end.key, -1)))
     : "Lunazione corrente";
 
   showEvents(todayKey, lunar);
