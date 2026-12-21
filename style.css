@@ -159,3 +159,9 @@ footer p { margin: 4px 0; }
 @media (max-width: 480px) {
   .upcoming-card { grid-template-columns: 75px 1fr; gap: 11px; padding: 15px; }
 }
+
+.lunar-announcement{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin:28px 0 4px;padding:22px;background:#eee8d9;border:1px solid #d9cfba;border-top:4px solid #7b2430}
+.lunar-announcement[hidden]{display:none}.pontifex-figure{width:100%;max-width:150px;margin:auto}.pontifex-figure svg{display:block;width:100%;height:auto}
+.announcement-copy h2{margin:0 0 10px;font-size:clamp(24px,5vw,32px);font-weight:400}.juno-blessing{margin:0 0 15px;color:#51596a;line-height:1.65}
+.lunar-events{display:grid;gap:7px}.lunar-event{display:grid;grid-template-columns:125px 1fr;gap:10px;margin:0;padding-top:7px;border-top:1px solid #d9cfba;font:13px/1.5 Arial,sans-serif}.lunar-event strong{color:#7b2430;font-size:11px}
+@media(max-width:520px){.lunar-announcement{grid-template-columns:82px 1fr;gap:13px;padding:15px}.lunar-event{grid-template-columns:1fr;gap:2px}}
