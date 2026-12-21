@@ -191,9 +191,7 @@ function renderLunarAnnouncement(lunar, events) {
   const endKey = lunar.end ? lunar.end.key : "9999-12-31";
   const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
   document.getElementById("juno-blessing").textContent =
-    "In nome di Iuno, custode del matrimonio e della fecondità, il pontefice saluta questa " +
-    MONTH_NAMES[Math.min(lunar.index, MONTH_NAMES.length) - 1] +
-    " e ne proclama i giorni notevoli. Che la dea ne accompagni il corso.";
+    "Iuno, ascolta! Il pontefice annuncia gli eventi di questa Luna.";
   list.replaceChildren();
   if (!cycleEvents.length) {
     const note = document.createElement("p"); note.className = "empty-state";
