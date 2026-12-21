@@ -109,3 +109,53 @@ footer p { margin: 4px 0; }
   .events-section { padding-top: 32px; }
   .event-card { padding: 19px; }
 }
+.section-description {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font: 13px/1.5 Arial, sans-serif;
+}
+.upcoming-list {
+  display: grid;
+  gap: 10px;
+}
+.upcoming-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 17px 19px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.upcoming-when {
+  color: var(--accent);
+  font: 600 11px/1.5 Arial, sans-serif;
+}
+.upcoming-card h3 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 400;
+}
+.upcoming-category {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font: 10px/1.4 Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.upcoming-description {
+  margin: 0;
+  color: #51596a;
+  font: 13px/1.5 Arial, sans-serif;
+}
+.event-source {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--accent);
+  font: 11px Arial, sans-serif;
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  .upcoming-card { grid-template-columns: 75px 1fr; gap: 11px; padding: 15px; }
+}
