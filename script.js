@@ -135,8 +135,9 @@ function getLunarYearInfo(today) {
   }).format(today));
   const equinox = jdeToUtcDate(marchEquinoxJDE(year), year);
   const moons = conjunctionsNear(year);
-  const startIndex = moons.findIndex(moon => moon.date > equinox);
-  if (startIndex < 0) throw new Error("Impossibile individuare il primo novilunio dopo l'equinozio.");
+  const firstMoonAfterEquinox = moons.findIndex(moon => moon.date > equinox);
+  const startIndex = firstMoonAfterEquinox - 1;
+  if (startIndex < 0) throw new Error("Impossibile individuare il novilunio precedente all'equinozio.");
   const starts = moons.slice(startIndex);
   const todayKey = zonedDateKey(today);
 
@@ -149,7 +150,8 @@ function getLunarYearInfo(today) {
   if (monthIndex < 0) {
     const previousYearMoons = conjunctionsNear(year - 1);
     const previousEquinox = jdeToUtcDate(marchEquinoxJDE(year - 1), year - 1);
-    const previousStartIndex = previousYearMoons.findIndex(moon => moon.date > previousEquinox);
+    const previousFirstMoonAfterEquinox = previousYearMoons.findIndex(moon => moon.date > previousEquinox);
+    const previousStartIndex = previousFirstMoonAfterEquinox - 1;
     const previousStarts = previousYearMoons.slice(previousStartIndex);
     for (let i = 0; i < previousStarts.length; i++) {
       if (previousStarts[i].key <= todayKey) monthIndex = i;
