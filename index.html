@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17233c">
+  <meta name="description" content="Un calendario quotidiano basato sulle lunazioni e sugli eventi del giorno.">
+  <title>Daily Events</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="date-panel">
+      <p class="brand">DAILY EVENTS</p>
+      <p id="gregorian-date" class="gregorian-date">Calendario gregoriano · …</p>
+      <p id="weekday" class="weekday">…</p>
+      <h1 id="lunar-month" class="lunar-month">…</h1>
+      <p id="lunar-range" class="lunar-range"></p>
+    </header>
+
+    <section class="events-section" aria-labelledby="events-heading">
+      <div class="section-heading">
+        <p class="eyebrow">IL PRESENTE</p>
+        <h2 id="events-heading">Eventi di oggi</h2>
+      </div>
+      <div id="events-container" aria-live="polite">
+        <p class="empty-state">Caricamento degli eventi…</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Daily Events</p>
+      <p class="footer-note">Le Lune sono numerate a partire dal primo novilunio successivo all'equinozio di primavera.</p>
+    </footer>
+  </main>
+</body>
+</html>
