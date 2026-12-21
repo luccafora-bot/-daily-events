@@ -371,6 +371,10 @@ function render(selectedDate = new Date()) {
   showEvents(todayKey, lunar);
 }
 
+// Datazione romana Ab Urbe Condita: 1 AUC = 753 a.C.
+const aucYear = new Date().getFullYear() + 753;
+document.getElementById("auc-year").textContent = `${aucYear} A.U.C.`;
+
 const daySelector = document.getElementById("day-selector");
 const initialDate = new Date();
 daySelector.value = zonedDateKey(initialDate);
