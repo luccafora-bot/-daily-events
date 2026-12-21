@@ -182,41 +182,127 @@ function formatShortDate(date) {
   }).format(date);
 }
 
+function parseEventDate(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 12));
+}
+
+function formatEventDate(dateKey) {
+  return new Intl.DateTimeFormat("it-CH", {
+    timeZone: TIME_ZONE, day: "2-digit", month: "short", year: "numeric"
+  }).format(parseEventDate(dateKey));
+}
+
+function makeEventCard(event, upcoming = false) {
+  const card = document.createElement("article");
+  card.className = upcoming ? "upcoming-card" : "event-card";
+
+  if (upcoming) {
+    const when = document.createElement("div");
+    when.className = "upcoming-when";
+    when.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+
+    const details = document.createElement("div");
+    const category = document.createElement("p");
+    category.className = "upcoming-category";
+    category.textContent = event.category || "EVENTO";
+    const title = document.createElement("h3");
+    title.textContent = event.title || "Evento senza titolo";
+    details.append(category, title);
+
+    if (event.description) {
+      const description = document.createElement("p");
+      description.className = "upcoming-description";
+      description.textContent = event.description;
+      details.append(description);
+    }
+    if (event.sourceUrl) {
+      const source = document.createElement("a");
+      source.className = "event-source";
+      source.href = event.sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Fonte astronomica";
+      details.append(source);
+    }
+    card.append(when, details);
+    return card;
+  }
+
+  const category = document.createElement("p");
+  category.className = "event-date";
+  category.textContent = event.category || "EVENTO";
+  const title = document.createElement("h3");
+  title.textContent = event.title || "Evento senza titolo";
+  card.append(category, title);
+  if (event.description) {
+    const description = document.createElement("p");
+    description.textContent = event.description;
+    card.append(description);
+  }
+  if (event.time) {
+    const time = document.createElement("p");
+    time.textContent = "Ora svizzera: " + event.time;
+    card.append(time);
+  }
+  containerSafeSource(card, event);
+  return card;
+}
+
+function containerSafeSource(card, event) {
+  if (!event.sourceUrl) return;
+  const source = document.createElement("a");
+  source.className = "event-source";
+  source.href = event.sourceUrl;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "Fonte astronomica";
+  card.append(source);
+}
+
 async function showEvents(todayKey) {
-  const container = document.getElementById("events-container");
+  const todayContainer = document.getElementById("events-container");
+  const upcomingContainer = document.getElementById("upcoming-container");
+
   try {
     const response = await fetch("events.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Archivio eventi non disponibile.");
     const events = await response.json();
-    const todaysEvents = events.filter(event => event.date === todayKey);
+    const sorted = events
+      .filter(event => /^\\d{4}-\\d{2}-\\d{2}$/.test(event.date))
+      .sort((a, b) => (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00")));
 
-    container.replaceChildren();
+    todayContainer.replaceChildren();
+    const todaysEvents = sorted.filter(event => event.date === todayKey);
     if (todaysEvents.length === 0) {
       const message = document.createElement("p");
       message.className = "empty-state";
-      message.textContent = "Nessun evento registrato per oggi. Puoi aggiungere eventi nel file events.json.";
-      container.append(message);
+      message.textContent = "Nessun evento registrato per oggi.";
+      todayContainer.append(message);
+    } else {
+      todaysEvents.forEach(event => todayContainer.append(makeEventCard(event)));
+    }
+
+    upcomingContainer.replaceChildren();
+    const upcoming = sorted.filter(event => event.date > todayKey).slice(0, 10);
+    if (upcoming.length === 0) {
+      const message = document.createElement("p");
+      message.className = "empty-state";
+      message.textContent = "Non ci sono altri eventi futuri nell'archivio.";
+      upcomingContainer.append(message);
       return;
     }
 
-    for (const event of todaysEvents) {
-      const card = document.createElement("article");
-      card.className = "event-card";
-      const category = document.createElement("p");
-      category.className = "event-date";
-      category.textContent = event.category || "EVENTO";
-      const title = document.createElement("h3");
-      title.textContent = event.title || "Evento senza titolo";
-      card.append(category, title);
-      if (event.description) {
-        const description = document.createElement("p");
-        description.textContent = event.description;
-        card.append(description);
-      }
-      container.append(card);
-    }
+    const list = document.createElement("div");
+    list.className = "upcoming-list";
+    upcoming.forEach(event => list.append(makeEventCard(event, true)));
+    upcomingContainer.append(list);
   } catch (error) {
-    container.innerHTML = '<p class="empty-state error-state">Non riesco a caricare l’archivio degli eventi. Controlla events.json.</p>';
+    const message = document.createElement("p");
+    message.className = "empty-state error-state";
+    message.textContent = "Non riesco a caricare l’archivio degli eventi. Controlla events.json.";
+    todayContainer.replaceChildren(message);
+    upcomingContainer.replaceChildren();
     console.error(error);
   }
 }
