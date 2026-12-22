@@ -221,3 +221,12 @@ footer p { margin: 4px 0; }
 .sacra-announcement{display:block;border-top-color:#8b5a2b}
 .sacra-announcement .eyebrow{color:#8b5a2b}
 .sacra-announcement .lunar-events{margin-top:12px}
+
+/* Il colore scelto dal calendario si applica a tutto il testo del riquadro. */
+#date-panel[data-luna] { background-image: none; }
+#date-panel[data-luna] .brand,
+#date-panel[data-luna] .weekday,
+#date-panel[data-luna] .lunar-month,
+#date-panel[data-luna] .lunar-subtitle,
+#date-panel[data-luna] .gregorian-date,
+#date-panel[data-luna] .lunar-range { color: inherit !important; }
