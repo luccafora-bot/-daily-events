@@ -136,26 +136,30 @@ function getLunarYearInfo(today) {
   const equinox = jdeToUtcDate(marchEquinoxJDE(year), year);
   const equinoxKey = zonedDateKey(equinox);
   const moons = conjunctionsNear(year);
-  const firstEndingIndex = moons.findIndex(moon => moon.key >= equinoxKey);
-  if (firstEndingIndex < 1) throw new Error("Impossibile individuare il novilunio di riferimento.");
+  const currentAnchor = moons.findIndex(moon => moon.key >= equinoxKey);
   const previousEquinox = jdeToUtcDate(marchEquinoxJDE(year - 1), year - 1);
   const previousEquinoxKey = zonedDateKey(previousEquinox);
-  const previousFirstIndex = moons.findIndex(moon => moon.key >= previousEquinoxKey);
-  if (previousFirstIndex < 0 || previousFirstIndex >= firstEndingIndex) throw new Error("Impossibile determinare la durata dell'anno lunare.");
-  const lunationsInCycle = firstEndingIndex - previousFirstIndex;
-  const hasThirteenthMoon = lunationsInCycle === 13;
+  const previousAnchor = moons.findIndex(moon => moon.key >= previousEquinoxKey);
+  if (previousAnchor < 1 || currentAnchor <= previousAnchor) {
+    throw new Error("Impossibile individuare i noviluni di riferimento degli equinozi.");
+  }
+
   let endingIndex;
   let lunarIndex;
   if (todayKey < equinoxKey) {
-    endingIndex = moons.findIndex(moon => moon.key >= todayKey && moon.key <= equinoxKey);
-    if (endingIndex < 0) endingIndex = firstEndingIndex;
-    lunarIndex = firstEndingIndex - endingIndex + 1;
-    if (!hasThirteenthMoon && lunarIndex > 12) lunarIndex = 12;
+    // Prima dell'equinozio: numerazione progressiva dall'ancora dell'equinozio precedente.
+    endingIndex = moons.findIndex((moon, index) => index > previousAnchor && moon.key >= todayKey && moon.key < equinoxKey);
+    if (endingIndex < 0) endingIndex = currentAnchor;
+    lunarIndex = endingIndex - previousAnchor + 1;
+    // La Luna che segue l'undicesima è la Tredicesima soltanto se termina prima dell'equinozio.
+    if (endingIndex >= currentAnchor) lunarIndex = 1;
   } else {
-    endingIndex = moons.findIndex((moon, index) => index >= firstEndingIndex && moon.key >= todayKey);
+    // Dal giorno dell'equinozio: la Luna che termina al primo novilunio coincidente o successivo è la Prima.
+    endingIndex = moons.findIndex((moon, index) => index >= currentAnchor && moon.key >= todayKey);
     if (endingIndex < 0) throw new Error("Impossibile individuare la fine della Luna corrente.");
-    lunarIndex = endingIndex - firstEndingIndex + 1;
+    lunarIndex = endingIndex - currentAnchor + 1;
   }
+
   const ending = moons[endingIndex];
   const previousMoon = moons[endingIndex - 1];
   return {
