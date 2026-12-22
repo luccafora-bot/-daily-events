@@ -176,3 +176,7 @@ footer p { margin: 4px 0; }
 
 .brand{font-size:clamp(24px,5vw,38px);letter-spacing:.08em;margin-bottom:24px}
 .flamen-silhouette svg{display:block;width:100%;height:auto;max-height:250px}
+
+.planet-symbol{display:inline-block;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-style:normal;font-weight:400;font-size:1.12em;line-height:1;vertical-align:-.04em;margin-right:.08em}
+.weekday{font-family:Georgia,"Times New Roman","Segoe UI Symbol","Noto Sans Symbols 2",serif}
+.lunar-range{margin-top:10px}
