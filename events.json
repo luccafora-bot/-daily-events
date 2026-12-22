@@ -40,7 +40,7 @@
     "time": "17:00",
     "title": "Eclissi solare anulare",
     "category": "Eclissi solare",
-    "description": "Massimo dell'eclissi alle 16:00 UTC. Visibilità geografica limitata; non osservare mai il Sole senza protezione certificata. ora civile di Roma (Europe/Rome).",
+    "description": "Percorso dell'antombra: prima città significativa, Castro (Cile); città più vicina al massimo globale, Punta del Este (Uruguay, presso il punto di massima eclissi sull'Atlantico); ultima grande città lungo il percorso, Lagos (Nigeria).",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
@@ -247,7 +247,7 @@
     "time": "12:07",
     "title": "Eclissi solare totale",
     "category": "Eclissi solare",
-    "description": "Massimo alle 10:07 UTC. La totalità interessa una fascia geografica ristretta. ora civile di Roma (Europe/Rome).",
+    "description": "Percorso della totalità: prima grande città, Tangeri (Marocco); città prossima al massimo globale, Luxor (Egitto); ultima grande città lungo il percorso, Bosaso (Somalia). Il massimo globale è nel sud dell'Egitto, circa 50 km a est di Luxor.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
