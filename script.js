@@ -239,10 +239,14 @@ function renderLunarAnnouncement(lunar, events) {
   sacraSection.hidden = !isFirstQuarter;
   if (isFirstQuarter) {
     sacraList.replaceChildren();
-    cycleEvents.forEach(event => {
+    cycleEvents.filter(event => event.date >= todayKey).forEach(event => {
       const item = document.createElement("p");
       item.className = "lunar-event";
-      item.textContent = event.title;
+      const date = document.createElement("strong");
+      date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+      const title = document.createElement("span");
+      title.textContent = event.title;
+      item.append(date, title);
       sacraList.append(item);
     });
   }
