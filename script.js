@@ -131,42 +131,31 @@ function conjunctionsNear(year) {
 }
 
 function getLunarYearInfo(today) {
-  const year = Number(new Intl.DateTimeFormat("en", {
-    timeZone: TIME_ZONE, year: "numeric"
-  }).format(today));
-  const equinox = jdeToUtcDate(marchEquinoxJDE(year), year);
-  const moons = conjunctionsNear(year);
-  const firstMoonAfterEquinox = moons.findIndex(moon => moon.date > equinox);
-  const startIndex = firstMoonAfterEquinox - 1;
-  if (startIndex < 0) throw new Error("Impossibile individuare il novilunio precedente all'equinozio.");
-  const starts = moons.slice(startIndex);
+  const year = Number(new Intl.DateTimeFormat("en", { timeZone: TIME_ZONE, year: "numeric" }).format(today));
   const todayKey = zonedDateKey(today);
-
-  let monthIndex = -1;
-  for (let i = 0; i < starts.length; i++) {
-    if (starts[i].key <= todayKey) monthIndex = i;
-    else break;
+  const addDay = key => { const d = parseEventDate(key); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10); };
+  function cycleForYear(targetYear) {
+    const equinox = jdeToUtcDate(marchEquinoxJDE(targetYear), targetYear);
+    const moons = conjunctionsNear(targetYear);
+    const firstEndingIndex = moons.findIndex(moon => moon.date >= equinox);
+    if (firstEndingIndex < 1) throw new Error("Impossibile individuare il novilunio di riferimento.");
+    return { moons, firstEndingIndex };
   }
-
-  if (monthIndex < 0) {
-    const previousYearMoons = conjunctionsNear(year - 1);
-    const previousEquinox = jdeToUtcDate(marchEquinoxJDE(year - 1), year - 1);
-    const previousFirstMoonAfterEquinox = previousYearMoons.findIndex(moon => moon.date > previousEquinox);
-    const previousStartIndex = previousFirstMoonAfterEquinox - 1;
-    const previousStarts = previousYearMoons.slice(previousStartIndex);
-    for (let i = 0; i < previousStarts.length; i++) {
-      if (previousStarts[i].key <= todayKey) monthIndex = i;
-      else break;
-    }
-    if (monthIndex >= 0) {
-      return { index: monthIndex + 1, start: previousStarts[monthIndex], end: previousStarts[monthIndex+1] || null };
-    }
+  for (const targetYear of [year-1,year,year+1]) {
+    const cycle = cycleForYear(targetYear);
+    const endingMoons = cycle.moons.slice(cycle.firstEndingIndex);
+    const ending = endingMoons.find(moon => moon.key >= todayKey);
+    if (!ending) continue;
+    const position = cycle.moons.indexOf(ending);
+    const previousMoon = cycle.moons[position-1];
+    return {
+      index: endingMoons.indexOf(ending)+1,
+      start: { date: parseEventDate(addDay(previousMoon.key)), key: addDay(previousMoon.key) },
+      end: ending
+    };
   }
-
-  if (monthIndex < 0) throw new Error("Non è stato possibile determinare la Luna corrente.");
-  return { index: monthIndex + 1, start: starts[monthIndex], end: starts[monthIndex+1] || null };
+  throw new Error("Non è stato possibile determinare la Luna corrente.");
 }
-
 function formatGregorianDate(date) {
   return new Intl.DateTimeFormat("it-CH", {
     timeZone: TIME_ZONE, day: "numeric", month: "long", year: "numeric"
@@ -204,7 +193,7 @@ function renderLunarAnnouncement(lunar, events) {
   const fullMoon = events.some(event => event.category === "Fase lunare" && event.title.includes("Plenilunio") && event.date === todayKey);
   flamenSection.hidden = !fullMoon;
   if (!newMoon) { section.hidden = true; return; }
-  const endKey = lunar.end ? lunar.end.key : "9999-12-31";
+  const endKey = lunar.end ? addDaysToKey(lunar.end.key, 1) : "9999-12-31";
   const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
   document.getElementById("juno-blessing").textContent =
     "Dalla Curia Calabra il pontefice annuncia gli eventi di questa nuova Luna:";
@@ -391,7 +380,7 @@ function render(selectedDate = new Date()) {
   const lunarRange = document.getElementById("lunar-range");
   const lunarStart = formatFullGregorianDate(lunar.start.date);
   const lunarEnd = lunar.end
-    ? formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1)))
+    ? formatFullGregorianDate(lunar.end.date)
     : "in corso";
   lunarRange.textContent = "La " + lunarName + " dura dal " + lunarStart + " al " + lunarEnd + " (date gregoriane)";
 
