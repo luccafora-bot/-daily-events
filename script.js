@@ -389,11 +389,11 @@ function render(selectedDate = new Date()) {
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
   const lunarName = MONTH_NAMES[index] || (lunar.index + "ª Luna");
   const lunarRange = document.getElementById("lunar-range");
-  lunarRange.textContent = lunar.end
-    ? "La " + lunarName + " dura dal " +
-      formatFullGregorianDate(lunar.start.date) + " al " +
-      formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1))) + " (date gregoriane)"
-    : "La " + lunarName + " è in corso";
+  const lunarStart = formatFullGregorianDate(lunar.start.date);
+  const lunarEnd = lunar.end
+    ? formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1)))
+    : "in corso";
+  lunarRange.textContent = "La " + lunarName + " dura dal " + lunarStart + " al " + lunarEnd + " (date gregoriane)";
 
   showEvents(todayKey, lunar);
 }
