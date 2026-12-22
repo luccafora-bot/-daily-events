@@ -201,3 +201,23 @@ footer p { margin: 4px 0; }
 
 /* Rispetta l'attributo hidden anche se il riquadro ha un display esplicito. */
 #lunar-announcement[hidden] { display: none !important; }
+
+/* Colore del riquadro in base alla Luna corrente. */
+.date-panel[data-luna="1"]{background:#c8102e;color:#fffaf1}
+.date-panel[data-luna="2"]{background:#174a9c;color:#fffaf1}
+.date-panel[data-luna="3"]{background:#39d353;color:#102016}
+.date-panel[data-luna="4"]{background:#702082;color:#fffaf1}
+.date-panel[data-luna="5"]{background:#d4a017;color:#201800}
+.date-panel[data-luna="6"]{background:#72c9e8;color:#102536}
+.date-panel[data-luna="7"]{background:#777b82;color:#fff}
+.date-panel[data-luna="8"]{background:#c34232;color:#fffaf1}
+.date-panel[data-luna="9"]{background:#8b5a2b;color:#fffaf1}
+.date-panel[data-luna="10"]{background:#174d32;color:#fffaf1}
+.date-panel[data-luna="11"]{background:#69bde8;color:#102536}
+.date-panel[data-luna="12"],.date-panel[data-luna="13"]{background:#25272b;color:#fffaf1}
+.date-panel[data-luna] .brand{color:inherit;opacity:.82}
+.date-panel[data-luna] .weekday{color:inherit}
+.date-panel[data-luna] .gregorian-date,.date-panel[data-luna] .lunar-range,.date-panel[data-luna] .lunar-subtitle{color:inherit;opacity:.86}
+.sacra-announcement{display:block;border-top-color:#8b5a2b}
+.sacra-announcement .eyebrow{color:#8b5a2b}
+.sacra-announcement .lunar-events{margin-top:12px}
