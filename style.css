@@ -183,3 +183,10 @@ footer p { margin: 4px 0; }
 
 /* Riga del giorno: simbolo, nome e numerale in stile non corsivo. */
 .date-panel .weekday{font-style:normal !important}
+
+/* Forza stile normale per tutta la riga del giorno. */
+.date-panel #weekday,
+.date-panel #weekday * {
+  font-style: normal !important;
+  font-weight: 400;
+}
