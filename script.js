@@ -174,7 +174,7 @@ function formatGregorianDate(date) {
 }
 
 function formatWeekday(date) {
-  const weekday = new Intl.DateTimeFormat("it-CH", { timeZone: TIME_ZONE, weekday: "long" }).format(date);
+  const weekday = new Intl.DateTimeFormat("it-IT", { timeZone: TIME_ZONE, weekday: "long" }).format(date).toLowerCase();
   const names = {
     lunedì: ["☽", "lunedì"],
     martedì: ["♂", "martedì"],
@@ -184,8 +184,7 @@ function formatWeekday(date) {
     sabato: ["♄", "saturdì"],
     domenica: ["☉", "soledì"]
   };
-  const [symbol, label] = names[weekday] || ["", weekday];
-  return symbol ? symbol + " " + label : label;
+  return names[weekday] || ["", weekday];
 }
 
 function toRoman(number) {
@@ -221,6 +220,12 @@ function renderLunarAnnouncement(lunar, events) {
     item.append(date, title); list.append(item);
   });
   section.hidden = false;
+}
+
+function formatFullGregorianDate(date) {
+  return new Intl.DateTimeFormat("it-IT", {
+    timeZone: TIME_ZONE, day: "numeric", month: "long", year: "numeric"
+  }).format(date);
 }
 
 function formatShortDate(date) {
@@ -368,13 +373,25 @@ function render(selectedDate = new Date()) {
 
   document.getElementById("gregorian-date").textContent =
     "Calendario gregoriano · " + formatGregorianDate(now);
-  document.getElementById("weekday").textContent = formatWeekday(now) + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key));
+  const weekdayElement = document.getElementById("weekday");
+  const [planetSymbol, weekdayLabel] = formatWeekday(now);
+  weekdayElement.replaceChildren();
+  if (planetSymbol) {
+    const symbol = document.createElement("span");
+    symbol.className = "planet-symbol";
+    symbol.textContent = planetSymbol;
+    symbol.setAttribute("aria-hidden", "true");
+    weekdayElement.append(symbol, document.createTextNode(" "));
+  }
+  weekdayElement.append(document.createTextNode(weekdayLabel + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key))));
   document.getElementById("lunar-month").textContent =
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
   document.getElementById("lunar-range").textContent = lunar.end
-    ? "Dal " + formatShortDate(lunar.start.date) + " al " + formatShortDate(parseEventDate(addDaysToKey(lunar.end.key, -1)))
-    : "Lunazione corrente";
+    ? "La " + (MONTH_NAMES[index] || (lunar.index + "ª Luna")) + " dura dal " +
+      formatFullGregorianDate(lunar.start.date) + " al " +
+      formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1))) + " gregoriani"
+    : "La " + (MONTH_NAMES[index] || (lunar.index + "ª Luna")) + " è in corso";
 
   showEvents(todayKey, lunar);
 }
