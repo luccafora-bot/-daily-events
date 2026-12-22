@@ -218,7 +218,7 @@ footer p { margin: 4px 0; }
 .date-panel[data-luna] .brand{color:inherit;opacity:.82}
 .date-panel[data-luna] .weekday{color:inherit}
 .date-panel[data-luna] .gregorian-date,.date-panel[data-luna] .lunar-range,.date-panel[data-luna] .lunar-subtitle{color:inherit;opacity:.86}
-.sacra-announcement{display:block;border-top-color:#8b5a2b}
+.sacra-announcement{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;border-top-color:#8b5a2b}
 .sacra-announcement .eyebrow{color:#8b5a2b}
 .sacra-announcement .lunar-events{margin-top:12px}
 
@@ -230,3 +230,7 @@ footer p { margin: 4px 0; }
 #date-panel[data-luna] .lunar-subtitle,
 #date-panel[data-luna] .gregorian-date,
 #date-panel[data-luna] .lunar-range { color: inherit !important; }
+
+.sacra-announcement .rex-figure{width:100%;max-width:150px;margin:auto}
+.sacra-announcement .rex-figure svg{display:block;width:100%;height:auto;max-height:250px}
+@media(max-width:520px){.sacra-announcement{grid-template-columns:82px 1fr;gap:13px;padding:15px}}
