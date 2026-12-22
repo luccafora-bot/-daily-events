@@ -206,7 +206,7 @@ function renderLunarAnnouncement(lunar, events) {
       date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
       const title = document.createElement("span");
       title.textContent = event.title;
-      item.append(date, document.createTextNode(" — "), title);
+      item.append(date, title);
       pontiffList.append(item);
     });
   }
