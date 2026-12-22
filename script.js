@@ -133,21 +133,33 @@ function conjunctionsNear(year) {
 function getLunarYearInfo(today) {
   const year = Number(new Intl.DateTimeFormat("en", { timeZone: TIME_ZONE, year: "numeric" }).format(today));
   const todayKey = zonedDateKey(today);
-  const equinoxThisYear = jdeToUtcDate(marchEquinoxJDE(year), year);
-  const anchorYear = todayKey < zonedDateKey(equinoxThisYear) ? year - 1 : year;
-  const equinox = jdeToUtcDate(marchEquinoxJDE(anchorYear), anchorYear);
+  const equinox = jdeToUtcDate(marchEquinoxJDE(year), year);
   const equinoxKey = zonedDateKey(equinox);
-  const moons = conjunctionsNear(anchorYear);
-  // La Prima Luna termina con il primo novilunio che cade nel giorno
-  // dell'equinozio o in un giorno successivo.
+  const moons = conjunctionsNear(year);
   const firstEndingIndex = moons.findIndex(moon => moon.key >= equinoxKey);
   if (firstEndingIndex < 1) throw new Error("Impossibile individuare il novilunio di riferimento.");
-  const endingIndex = moons.findIndex((moon, index) => index >= firstEndingIndex && moon.key >= todayKey);
-  if (endingIndex < 0) throw new Error("Impossibile individuare la fine della Luna corrente.");
+  const previousEquinox = jdeToUtcDate(marchEquinoxJDE(year - 1), year - 1);
+  const previousEquinoxKey = zonedDateKey(previousEquinox);
+  const previousFirstIndex = moons.findIndex(moon => moon.key >= previousEquinoxKey);
+  if (previousFirstIndex < 0 || previousFirstIndex >= firstEndingIndex) throw new Error("Impossibile determinare la durata dell'anno lunare.");
+  const lunationsInCycle = firstEndingIndex - previousFirstIndex;
+  const hasThirteenthMoon = lunationsInCycle === 13;
+  let endingIndex;
+  let lunarIndex;
+  if (todayKey < equinoxKey) {
+    endingIndex = moons.findIndex(moon => moon.key >= todayKey && moon.key <= equinoxKey);
+    if (endingIndex < 0) endingIndex = firstEndingIndex;
+    lunarIndex = firstEndingIndex - endingIndex + 1;
+    if (!hasThirteenthMoon && lunarIndex > 12) lunarIndex = 12;
+  } else {
+    endingIndex = moons.findIndex((moon, index) => index >= firstEndingIndex && moon.key >= todayKey);
+    if (endingIndex < 0) throw new Error("Impossibile individuare la fine della Luna corrente.");
+    lunarIndex = endingIndex - firstEndingIndex + 1;
+  }
   const ending = moons[endingIndex];
   const previousMoon = moons[endingIndex - 1];
   return {
-    index: endingIndex - firstEndingIndex + 1,
+    index: lunarIndex,
     start: { date: parseEventDate(addDaysToKey(previousMoon.key, 1)), key: addDaysToKey(previousMoon.key, 1) },
     end: ending
   };
