@@ -175,9 +175,17 @@ function formatGregorianDate(date) {
 
 function formatWeekday(date) {
   const weekday = new Intl.DateTimeFormat("it-CH", { timeZone: TIME_ZONE, weekday: "long" }).format(date);
-  if (weekday === "sabato") return "saturdì";
-  if (weekday === "domenica") return "soledì";
-  return weekday;
+  const names = {
+    lunedì: ["☽", "lunedì"],
+    martedì: ["♂", "martedì"],
+    mercoledì: ["☿", "mercoledì"],
+    giovedì: ["♃", "giovedì"],
+    venerdì: ["♀", "venerdì"],
+    sabato: ["♄", "saturdì"],
+    domenica: ["☉", "soledì"]
+  };
+  const [symbol, label] = names[weekday] || ["", weekday];
+  return symbol ? symbol + " " + label : label;
 }
 
 function toRoman(number) {
@@ -373,7 +381,7 @@ function render(selectedDate = new Date()) {
 
 // Datazione romana Ab Urbe Condita: 1 AUC = 753 a.C.
 const aucYear = new Date().getFullYear() + 753;
-document.getElementById("auc-year").textContent = `${aucYear} A.U.C.`;
+document.getElementById("auc-year").textContent = `${aucYear} Ab Urbe Condita`;
 
 const daySelector = document.getElementById("day-selector");
 const initialDate = new Date();
