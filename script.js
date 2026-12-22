@@ -186,55 +186,33 @@ function lunarDayNumber(todayKey, startKey) {
   return Math.max(1, Math.round((parseEventDate(todayKey) - parseEventDate(startKey)) / 86400000) + 1);
 }
 function renderLunarAnnouncement(lunar, events) {
-  const section = document.getElementById("lunar-announcement");
-  const list = document.getElementById("lunar-events");
+  const section = document.getElementById("lunar-announcement"), list = document.getElementById("lunar-events");
   const todayKey = zonedDateKey(window.currentCalendarDate || new Date());
   const flamenSection = document.getElementById("flamen-announcement");
-  const fullMoon = events.some(event =>
-    event.category === "Fase lunare" &&
-    event.title.includes("Plenilunio") &&
-    event.date === todayKey
-  );
+  const fullMoon = events.some(event => event.category === "Fase lunare" && event.title.includes("Plenilunio") && event.date === todayKey);
   flamenSection.hidden = !fullMoon;
-
-  // Il pontefice è visibile esclusivamente nella data registrata come Kalendæ.
-  // Non si usa più alcun controllo sul novilunio o sulla sua data.
   const isKalendae = events.some(event =>
     event.category === "Calendario romano" &&
-    String(event.title).trim() === "Kalendæ" &&
+    event.title === "Kalendæ" &&
     event.date === todayKey
   );
-
-  section.hidden = !isKalendae;
-  section.style.display = isKalendae ? "" : "none";
-  if (!isKalendae) {
-    list.replaceChildren();
-    return;
-  }
-
+  if (!isKalendae) { section.hidden = true; return; }
   const endKey = lunar.end ? addDaysToKey(lunar.end.key, 1) : "9999-12-31";
-  const cycleEvents = events.filter(event =>
-    event.date >= lunar.start.key && event.date < endKey
-  );
+  const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
   document.getElementById("juno-blessing").textContent =
     "Dalla Curia Calabra il pontefice annuncia gli eventi di questa nuova Luna:";
   list.replaceChildren();
   if (!cycleEvents.length) {
-    const note = document.createElement("p");
-    note.className = "empty-state";
-    note.textContent = "Gli eventi di questa lunazione non sono ancora presenti nell’archivio.";
-    list.append(note);
-  } else {
-    cycleEvents.forEach(event => {
-      const item = document.createElement("p");
-      item.className = "lunar-event";
-      const date = document.createElement("strong");
-      date.textContent = formatEventDate(event.date);
-      item.append(date, document.createTextNode(" — " + event.title));
-      if (event.description) item.append(document.createTextNode(": " + event.description));
-      list.append(item);
-    });
-  }
+    const note = document.createElement("p"); note.className = "empty-state";
+    note.textContent = "Gli eventi di questa lunazione non sono ancora presenti nell’archivio."; list.append(note);
+  } else cycleEvents.forEach(event => {
+    const item = document.createElement("p"); item.className = "lunar-event";
+    const date = document.createElement("strong");
+    date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+    const title = document.createElement("span"); title.textContent = event.title;
+    item.append(date, title); list.append(item);
+  });
+  section.hidden = false;
 }
 function formatFullGregorianDate(date) {
   return new Intl.DateTimeFormat("it-IT", {
