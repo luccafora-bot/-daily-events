@@ -199,4 +199,5 @@ footer p { margin: 4px 0; }
   margin: 0;
 }
 
+/* Rispetta l'attributo hidden anche se il riquadro ha un display esplicito. */
 #lunar-announcement[hidden] { display: none !important; }
