@@ -7,7 +7,7 @@
   <meta name="description" content="Un calendario quotidiano basato sulle lunazioni e sugli eventi del giorno.">
   <title>Daily Events</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=20261222-fix-lunar-render" defer></script>
+  <script src="script.js?v=20261222-sacra-visual" defer></script>
 </head>
 <body>
   <main class="page">
@@ -27,10 +27,23 @@
     </section>
 
     <section id="sacra-announcement" class="lunar-announcement sacra-announcement" aria-labelledby="sacra-heading" hidden>
+      <div class="pontifex-figure rex-figure" role="img" aria-label="Figura vettoriale stilizzata del Re dei Sacra in veste rituale">
+<svg viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke="#17233c" stroke-width="2.4" stroke-linejoin="round">
+<path fill="#d9d1bd" d="M60 52 Q90 8 120 52 L112 72 H68Z"/>
+<path fill="#c9c1ae" d="M69 72 Q90 62 111 72 L128 111 119 188 108 265 H91 L88 180 78 265 H61 L65 185 52 112Z"/>
+<path fill="#f2ead7" d="M69 76 L90 101 111 76 118 151 90 171 62 151Z"/>
+<path fill="#7b2430" d="M77 80 L90 105 103 80 108 154 90 164 72 154Z"/>
+<path fill="none" stroke="#8c6147" stroke-width="6" stroke-linecap="round" d="M49 105 L35 251"/>
+<path fill="#d6b98a" d="M35 100 Q20 84 24 65 Q40 71 42 89 Q48 69 62 67 Q62 88 47 101Z"/>
+<path fill="#c9c1ae" d="M67 265 H83 L88 276 H54Z M96 265 H112 L128 276 H94Z"/>
+</g>
+<path d="M74 117 Q90 128 106 117" fill="none" stroke="#d6b98a" stroke-width="3"/>
+</svg></div>
       <div class="announcement-copy">
         <p class="eyebrow">ANNUNCIO DEL RE DEI SACRA</p>
         <h2 id="sacra-heading">Novenae Feriae</h2>
-        <p class="juno-blessing">Il Re dei Sacra annuncia gli eventi di questa Luna:</p>
+        <p class="juno-blessing">Il Re dei Sacra ricorda gli eventi di questa Luna:</p>
         <div id="sacra-events" class="lunar-events"></div>
       </div>
     </section>
