@@ -190,3 +190,11 @@ footer p { margin: 4px 0; }
   font-style: normal !important;
   font-weight: 400;
 }
+
+/* La data gregoriana resta distanziata dal giorno, ma vicina alla durata lunare. */
+.date-panel .gregorian-date {
+  margin: 18px 0 2px;
+}
+.date-panel .lunar-range {
+  margin: 0;
+}
