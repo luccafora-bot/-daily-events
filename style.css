@@ -173,3 +173,6 @@ footer p { margin: 4px 0; }
 
 .lunar-subtitle{margin:8px 0 0;color:#d6b9a5;font:italic 16px/1.4 Georgia,serif;letter-spacing:.08em}
 .flamen-announcement{border-top-color:#a47a35}.flamen-announcement .eyebrow{color:#98702c}
+
+.brand{font-size:clamp(24px,5vw,38px);letter-spacing:.08em;margin-bottom:24px}
+.flamen-silhouette svg{display:block;width:100%;height:auto;max-height:250px}
