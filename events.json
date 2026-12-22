@@ -2,10 +2,19 @@
   {
     "date": "2027-01-07",
     "time": "21:24",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-01-08",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -29,7 +38,7 @@
   {
     "date": "2027-02-06",
     "time": "16:56",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
@@ -43,6 +52,15 @@
     "description": "Percorso dell'antombra: prima città significativa, Castro (Cile); città più vicina al massimo globale, Punta del Este (Uruguay, presso il punto di massima eclissi sull'Atlantico); ultima grande città lungo il percorso, Lagos (Nigeria). La Luna si trova presso Caput draconis ☊.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
+  },
+  {
+    "date": "2027-02-07",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
     "date": "2027-02-14",
@@ -74,10 +92,19 @@
   {
     "date": "2027-03-08",
     "time": "10:29",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-03-09",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -110,10 +137,19 @@
   {
     "date": "2027-04-07",
     "time": "01:51",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-04-08",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -137,10 +173,19 @@
   {
     "date": "2027-05-06",
     "time": "12:58",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-05-07",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -164,10 +209,19 @@
   {
     "date": "2027-06-04",
     "time": "21:40",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-06-05",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -200,10 +254,19 @@
   {
     "date": "2027-07-04",
     "time": "05:02",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-07-05",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -236,7 +299,7 @@
   {
     "date": "2027-08-02",
     "time": "12:05",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
@@ -250,6 +313,15 @@
     "description": "Percorso della totalità: prima grande città, Tangeri (Marocco); città prossima al massimo globale, Luxor (Egitto); ultima grande città lungo il percorso, Bosaso (Somalia). Il massimo globale è nel sud dell'Egitto, circa 50 km a est di Luxor. La Luna si trova presso Cauda draconis ☋.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
+  },
+  {
+    "date": "2027-08-03",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
     "date": "2027-08-09",
@@ -290,10 +362,19 @@
   {
     "date": "2027-08-31",
     "time": "19:41",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-09-01",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -326,10 +407,19 @@
   {
     "date": "2027-09-30",
     "time": "04:36",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-10-01",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -353,10 +443,19 @@
   {
     "date": "2027-10-29",
     "time": "15:36",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-10-30",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -380,10 +479,19 @@
   {
     "date": "2027-11-28",
     "time": "04:24",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-11-29",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
   {
@@ -416,10 +524,19 @@
   {
     "date": "2027-12-27",
     "time": "21:12",
-    "title": "Kalendæ (Novilunio)",
+    "title": "Novilunio",
     "category": "Fase lunare",
     "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
+    "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
+  },
+  {
+    "date": "2027-12-28",
+    "time": "00:00",
+    "title": "Kalendæ",
+    "category": "Calendario romano",
+    "description": "Giorno immediatamente successivo al novilunio.",
+    "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   }
 ]
