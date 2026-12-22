@@ -210,9 +210,30 @@ function renderLunarAnnouncement(lunar, events) {
     const date = document.createElement("strong");
     date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
     const title = document.createElement("span"); title.textContent = event.title;
-    item.append(date, title); list.append(item);
+    item.append(title); list.append(item);
   });
   section.hidden = false;
+
+  const sacraSection = document.getElementById("sacra-announcement");
+  const sacraList = document.getElementById("sacra-events");
+  const isFirstQuarter = events.some(event =>
+    event.category === "Fase lunare" &&
+    event.title.includes("Nunæ") &&
+    event.date === todayKey
+  );
+  sacraSection.hidden = !isFirstQuarter;
+  if (isFirstQuarter) {
+    const sacraEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
+    sacraList.replaceChildren();
+    sacraEvents.forEach(event => {
+      const item = document.createElement("p");
+      item.className = "lunar-event";
+      const title = document.createElement("span");
+      title.textContent = event.title;
+      item.append(title);
+      sacraList.append(item);
+    });
+  }
 }
 function formatFullGregorianDate(date) {
   return new Intl.DateTimeFormat("it-IT", {
@@ -362,6 +383,7 @@ function render(selectedDate = new Date()) {
   const todayKey = zonedDateKey(now);
   const lunar = getLunarYearInfo(now);
   const index = Math.min(lunar.index, MONTH_NAMES.length) - 1;
+  document.getElementById("date-panel")?.setAttribute("data-luna", String(lunar.index));
 
   document.getElementById("gregorian-date").textContent =
     "Calendario gregoriano · " + formatGregorianDate(now);
