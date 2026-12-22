@@ -133,28 +133,24 @@ function conjunctionsNear(year) {
 function getLunarYearInfo(today) {
   const year = Number(new Intl.DateTimeFormat("en", { timeZone: TIME_ZONE, year: "numeric" }).format(today));
   const todayKey = zonedDateKey(today);
-  const addDay = key => { const d = parseEventDate(key); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10); };
-  function cycleForYear(targetYear) {
-    const equinox = jdeToUtcDate(marchEquinoxJDE(targetYear), targetYear);
-    const moons = conjunctionsNear(targetYear);
-    const firstEndingIndex = moons.findIndex(moon => moon.date >= equinox);
-    if (firstEndingIndex < 1) throw new Error("Impossibile individuare il novilunio di riferimento.");
-    return { moons, firstEndingIndex };
-  }
-  for (const targetYear of [year-1,year,year+1]) {
-    const cycle = cycleForYear(targetYear);
-    const endingMoons = cycle.moons.slice(cycle.firstEndingIndex);
-    const ending = endingMoons.find(moon => moon.key >= todayKey);
-    if (!ending) continue;
-    const position = cycle.moons.indexOf(ending);
-    const previousMoon = cycle.moons[position-1];
-    return {
-      index: endingMoons.indexOf(ending)+1,
-      start: { date: parseEventDate(addDay(previousMoon.key)), key: addDay(previousMoon.key) },
-      end: ending
-    };
-  }
-  throw new Error("Non è stato possibile determinare la Luna corrente.");
+  const equinoxThisYear = jdeToUtcDate(marchEquinoxJDE(year), year);
+  const anchorYear = todayKey < zonedDateKey(equinoxThisYear) ? year - 1 : year;
+  const equinox = jdeToUtcDate(marchEquinoxJDE(anchorYear), anchorYear);
+  const equinoxKey = zonedDateKey(equinox);
+  const moons = conjunctionsNear(anchorYear);
+  // La Prima Luna termina con il primo novilunio che cade nel giorno
+  // dell'equinozio o in un giorno successivo.
+  const firstEndingIndex = moons.findIndex(moon => moon.key >= equinoxKey);
+  if (firstEndingIndex < 1) throw new Error("Impossibile individuare il novilunio di riferimento.");
+  const endingIndex = moons.findIndex((moon, index) => index >= firstEndingIndex && moon.key >= todayKey);
+  if (endingIndex < 0) throw new Error("Impossibile individuare la fine della Luna corrente.");
+  const ending = moons[endingIndex];
+  const previousMoon = moons[endingIndex - 1];
+  return {
+    index: endingIndex - firstEndingIndex + 1,
+    start: { date: parseEventDate(addDaysToKey(previousMoon.key, 1)), key: addDaysToKey(previousMoon.key, 1) },
+    end: ending
+  };
 }
 function formatGregorianDate(date) {
   return new Intl.DateTimeFormat("it-CH", {
@@ -186,34 +182,36 @@ function lunarDayNumber(todayKey, startKey) {
   return Math.max(1, Math.round((parseEventDate(todayKey) - parseEventDate(startKey)) / 86400000) + 1);
 }
 function renderLunarAnnouncement(lunar, events) {
-  const section = document.getElementById("lunar-announcement"), list = document.getElementById("lunar-events");
   const todayKey = zonedDateKey(window.currentCalendarDate || new Date());
-  const flamenSection = document.getElementById("flamen-announcement");
-  const fullMoon = events.some(event => event.category === "Fase lunare" && event.title.includes("Plenilunio") && event.date === todayKey);
-  flamenSection.hidden = !fullMoon;
+  const endKey = lunar.end ? addDaysToKey(lunar.end.key, 1) : "9999-12-31";
+  const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
+
+  // Annuncio del pontefice: soltanto nel giorno delle Kalendae.
+  const pontiffSection = document.getElementById("lunar-announcement");
+  const pontiffList = document.getElementById("lunar-events");
   const isKalendae = events.some(event =>
     event.category === "Calendario romano" &&
     event.title === "Kalendæ" &&
     event.date === todayKey
   );
-  if (!isKalendae) { section.hidden = true; return; }
-  const endKey = lunar.end ? addDaysToKey(lunar.end.key, 1) : "9999-12-31";
-  const cycleEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
-  document.getElementById("juno-blessing").textContent =
-    "Dalla Curia Calabra il pontefice annuncia gli eventi di questa nuova Luna:";
-  list.replaceChildren();
-  if (!cycleEvents.length) {
-    const note = document.createElement("p"); note.className = "empty-state";
-    note.textContent = "Gli eventi di questa lunazione non sono ancora presenti nell’archivio."; list.append(note);
-  } else cycleEvents.forEach(event => {
-    const item = document.createElement("p"); item.className = "lunar-event";
-    const date = document.createElement("strong");
-    date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
-    const title = document.createElement("span"); title.textContent = event.title;
-    item.append(title); list.append(item);
-  });
-  section.hidden = false;
+  pontiffSection.hidden = !isKalendae;
+  if (isKalendae) {
+    document.getElementById("juno-blessing").textContent =
+      "Dalla Curia Calabra il pontefice annuncia gli eventi di questa nuova Luna:";
+    pontiffList.replaceChildren();
+    cycleEvents.forEach(event => {
+      const item = document.createElement("p");
+      item.className = "lunar-event";
+      const date = document.createElement("strong");
+      date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+      const title = document.createElement("span");
+      title.textContent = event.title;
+      item.append(date, document.createTextNode(" — "), title);
+      pontiffList.append(item);
+    });
+  }
 
+  // Annuncio del Re dei Sacra: indipendente dalle Kalendae, al primo quarto.
   const sacraSection = document.getElementById("sacra-announcement");
   const sacraList = document.getElementById("sacra-events");
   const isFirstQuarter = events.some(event =>
@@ -223,17 +221,21 @@ function renderLunarAnnouncement(lunar, events) {
   );
   sacraSection.hidden = !isFirstQuarter;
   if (isFirstQuarter) {
-    const sacraEvents = events.filter(event => event.date >= lunar.start.key && event.date < endKey);
     sacraList.replaceChildren();
-    sacraEvents.forEach(event => {
+    cycleEvents.forEach(event => {
       const item = document.createElement("p");
       item.className = "lunar-event";
-      const title = document.createElement("span");
-      title.textContent = event.title;
-      item.append(title);
+      item.textContent = event.title;
       sacraList.append(item);
     });
   }
+
+  const flamenSection = document.getElementById("flamen-announcement");
+  flamenSection.hidden = !events.some(event =>
+    event.category === "Fase lunare" &&
+    event.title.includes("Plenilunio") &&
+    event.date === todayKey
+  );
 }
 function formatFullGregorianDate(date) {
   return new Intl.DateTimeFormat("it-IT", {
@@ -383,7 +385,18 @@ function render(selectedDate = new Date()) {
   const todayKey = zonedDateKey(now);
   const lunar = getLunarYearInfo(now);
   const index = Math.min(lunar.index, MONTH_NAMES.length) - 1;
-  document.getElementById("date-panel")?.setAttribute("data-luna", String(lunar.index));
+  const datePanel = document.getElementById("date-panel");
+  datePanel.setAttribute("data-luna", String(lunar.index));
+  const lunarPalette = [
+    ["#c8102e","#fffaf1"], ["#174a9c","#ffffff"], ["#39d353","#102016"],
+    ["#702082","#ffffff"], ["#d4a017","#201800"], ["#72c9e8","#102536"],
+    ["#777b82","#ffffff"], ["#c34232","#fffaf1"], ["#8b5a2b","#ffffff"],
+    ["#174d32","#ffffff"], ["#69bde8","#102536"], ["#25272b","#ffffff"],
+    ["#25272b","#ffffff"]
+  ];
+  const [panelBg, panelFg] = lunarPalette[index] || lunarPalette[11];
+  datePanel.style.backgroundColor = panelBg;
+  datePanel.style.color = panelFg;
 
   document.getElementById("gregorian-date").textContent =
     "Calendario gregoriano · " + formatGregorianDate(now);
