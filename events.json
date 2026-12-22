@@ -40,7 +40,7 @@
     "time": "17:00",
     "title": "Eclissi solare anulare",
     "category": "Eclissi solare",
-    "description": "Percorso dell'antombra: prima città significativa, Castro (Cile); città più vicina al massimo globale, Punta del Este (Uruguay, presso il punto di massima eclissi sull'Atlantico); ultima grande città lungo il percorso, Lagos (Nigeria). La Luna si trova presso Caput draconis.",
+    "description": "Percorso dell'antombra: prima città significativa, Castro (Cile); città più vicina al massimo globale, Punta del Este (Uruguay, presso il punto di massima eclissi sull'Atlantico); ultima grande città lungo il percorso, Lagos (Nigeria). La Luna si trova presso Caput draconis ☊.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
@@ -58,7 +58,7 @@
     "time": "00:13",
     "title": "Eclissi lunare penombrale",
     "category": "Eclissi lunare",
-    "description": "Massimo alle 23:13 UTC del 20 febbraio. ora civile di Roma (Europe/Rome). La Luna si trova presso Cauda draconis.",
+    "description": "Massimo alle 23:13 UTC del 20 febbraio. ora civile di Roma (Europe/Rome). La Luna si trova presso Cauda draconis ☋.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
@@ -229,7 +229,7 @@
     "time": "18:03",
     "title": "Eclissi lunare penombrale",
     "category": "Eclissi lunare",
-    "description": "Massimo alle 16:03 UTC. ora civile di Roma (Europe/Rome). La Luna si trova presso Caput draconis.",
+    "description": "Massimo alle 16:03 UTC. ora civile di Roma (Europe/Rome). La Luna si trova presso Caput draconis ☊.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
@@ -247,7 +247,7 @@
     "time": "12:07",
     "title": "Eclissi solare totale",
     "category": "Eclissi solare",
-    "description": "Percorso della totalità: prima grande città, Tangeri (Marocco); città prossima al massimo globale, Luxor (Egitto); ultima grande città lungo il percorso, Bosaso (Somalia). Il massimo globale è nel sud dell'Egitto, circa 50 km a est di Luxor. La Luna si trova presso Cauda draconis.",
+    "description": "Percorso della totalità: prima grande città, Tangeri (Marocco); città prossima al massimo globale, Luxor (Egitto); ultima grande città lungo il percorso, Bosaso (Somalia). Il massimo globale è nel sud dell'Egitto, circa 50 km a est di Luxor. La Luna si trova presso Cauda draconis ☋.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
@@ -274,7 +274,7 @@
     "time": "09:14",
     "title": "Eclissi lunare penombrale",
     "category": "Eclissi lunare",
-    "description": "Massimo alle 07:14 UTC. ora civile di Roma (Europe/Rome). La Luna si trova presso Caput draconis.",
+    "description": "Massimo alle 07:14 UTC. ora civile di Roma (Europe/Rome). La Luna si trova presso Caput draconis ☊.",
     "source": "NASA, Eclipses During 2027",
     "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
   },
