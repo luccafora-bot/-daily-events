@@ -120,8 +120,9 @@ function dateAtZurichMidnight(key) {
 
 function conjunctionsNear(year) {
   const list = [];
-  const firstK = Math.floor((year - 2000) * 12.3685) - 3;
-  const lastK = firstK + 20;
+  // Serve coprire anche l'equinozio precedente, non solo l'anno corrente.
+  const firstK = Math.floor((year - 2000) * 12.3685) - 18;
+  const lastK = firstK + 42;
   for (let k = firstK; k <= lastK; k++) {
     const jde = newMoonJDE(k);
     const date = jdeToUtcDate(jde, year);
