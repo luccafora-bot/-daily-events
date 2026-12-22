@@ -383,15 +383,17 @@ function render(selectedDate = new Date()) {
     symbol.setAttribute("aria-hidden", "true");
     weekdayElement.append(symbol, document.createTextNode(" "));
   }
-  weekdayElement.append(document.createTextNode(weekdayLabel + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key))));
+  weekdayElement.append(document.createTextNode(weekdayLabel.charAt(0).toLocaleUpperCase("it-IT") + weekdayLabel.slice(1) + " · " + toRoman(lunarDayNumber(todayKey, lunar.start.key))));
   document.getElementById("lunar-month").textContent =
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
-  document.getElementById("lunar-range").textContent = lunar.end
-    ? "La " + (MONTH_NAMES[index] || (lunar.index + "ª Luna")) + " dura dal " +
+  const lunarName = MONTH_NAMES[index] || (lunar.index + "ª Luna");
+  const lunarRange = document.getElementById("lunar-range");
+  lunarRange.textContent = lunar.end
+    ? "La " + lunarName + " dura dal " +
       formatFullGregorianDate(lunar.start.date) + " al " +
-      formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1))) + " gregoriani"
-    : "La " + (MONTH_NAMES[index] || (lunar.index + "ª Luna")) + " è in corso";
+      formatFullGregorianDate(parseEventDate(addDaysToKey(lunar.end.key, -1))) + " (date gregoriane)"
+    : "La " + lunarName + " è in corso";
 
   showEvents(todayKey, lunar);
 }
