@@ -7,11 +7,11 @@
   <meta name="description" content="Un calendario quotidiano basato sulle lunazioni e sugli eventi del giorno.">
   <title>Daily Events</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=20261222-2" defer></script>
+  <script src="script.js?v=20261222-sacra-colors" defer></script>
 </head>
 <body>
   <main class="page">
-    <header class="date-panel">
+    <header class="date-panel" id="date-panel">
       <p class="brand" id="auc-year">2779 A.U.C.</p>
       <p id="weekday" class="weekday">…</p>
       <h1 id="lunar-month" class="lunar-month">…</h1>
@@ -24,6 +24,15 @@
       <div class="pontifex-figure"><img src="pontifex.png" alt="Pontefice romano con mestolo rituale, rivolto verso il testo"></div>
       <div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL PONTEFICE</p><h2 id="announcement-heading">Kalo Iuno Covella!</h2>
       <p id="juno-blessing" class="juno-blessing"></p><div id="lunar-events" class="lunar-events"></div></div>
+    </section>
+
+    <section id="sacra-announcement" class="lunar-announcement sacra-announcement" aria-labelledby="sacra-heading" hidden>
+      <div class="announcement-copy">
+        <p class="eyebrow">ANNUNCIO DEL RE DEI SACRA</p>
+        <h2 id="sacra-heading">Novenae Feriae</h2>
+        <p class="juno-blessing">Il Re dei Sacra annuncia gli eventi di questa Luna:</p>
+        <div id="sacra-events" class="lunar-events"></div>
+      </div>
     </section>
 
     <section id="flamen-announcement" class="lunar-announcement flamen-announcement" aria-labelledby="flamen-heading" hidden>
@@ -45,7 +54,7 @@
 <path d="M10 62 L7 91 M37 62 L42 91" fill="none" stroke-width="7" stroke-linecap="round"/>
 </g>
 </svg></div>
-      <div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL FLAMINE DIALE</p><h2 id="flamen-heading">Salve Iuppiter Lucetie!</h2><p class="juno-blessing">Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.</p></div>
+      <div class="announcement-copy"><p class="eyebrow">INTERVENTO DEL FLAMINE DIALE</p><h2 id="flamen-heading">Salve Iuppiter Lucetie!</h2><p class="juno-blessing">Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.</p></div>
     </section>
 
     <section class="events-section" aria-labelledby="events-heading">
