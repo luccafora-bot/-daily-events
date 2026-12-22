@@ -198,3 +198,5 @@ footer p { margin: 4px 0; }
 .date-panel .lunar-range {
   margin: 0;
 }
+
+#lunar-announcement[hidden] { display: none !important; }
