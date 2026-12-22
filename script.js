@@ -224,7 +224,7 @@ function renderLunarAnnouncement(lunar, events) {
 
 function formatFullGregorianDate(date) {
   return new Intl.DateTimeFormat("it-IT", {
-    timeZone: TIME_ZONE, day: "numeric", month: "long", year: "numeric"
+    timeZone: TIME_ZONE, day: "numeric", month: "long"
   }).format(date);
 }
 
