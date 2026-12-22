@@ -188,7 +188,7 @@ function lunarDayNumber(todayKey, startKey) {
 function renderLunarAnnouncement(lunar, events) {
   const section = document.getElementById("lunar-announcement"), list = document.getElementById("lunar-events");
   const todayKey = zonedDateKey(window.currentCalendarDate || new Date());
-  const newMoon = events.find(event => event.category === "Fase lunare" && event.title.includes("Novilunio") && event.date <= todayKey && todayKey <= addDaysToKey(event.date, 1));
+  const newMoon = events.find(event => event.category === "Calendario romano" && event.title === "Kalendæ" && event.date === todayKey);
   const flamenSection = document.getElementById("flamen-announcement");
   const fullMoon = events.some(event => event.category === "Fase lunare" && event.title.includes("Plenilunio") && event.date === todayKey);
   flamenSection.hidden = !fullMoon;
