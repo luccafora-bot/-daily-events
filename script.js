@@ -163,22 +163,49 @@ function getLunarYearInfo(today) {
 
   const ending = moons[endingIndex];
   const previousMoon = moons[endingIndex - 1];
-  const phaseStart = Date.parse(previousMoon.key + "T12:00:00Z");
-  const phaseEnd = Date.parse(ending.key + "T12:00:00Z");
-  const phaseNow = Date.parse(todayKey + "T12:00:00Z");
-  const phaseProgress = Math.max(0, Math.min(0.999999, (phaseNow - phaseStart) / (phaseEnd - phaseStart)));
-  // Le fasi cardinali occupano un solo giorno; le fasi intermedie gli intervalli restanti.
-  const quarter = Math.round(phaseProgress * 4);
-  const quarterDistance = Math.abs(phaseProgress - quarter / 4);
-  let phase;
-  if (quarterDistance < 0.018) {
-    phase = [8, 2, 4, 6, 8][quarter];
-  } else {
-    phase = Math.min(7, Math.floor(phaseProgress * 8) + 1);
-    if (phase === 2 || phase === 4 || phase === 6 || phase === 8) {
-      phase = phaseProgress < 0.25 ? 1 : phaseProgress < 0.5 ? 3 : phaseProgress < 0.75 ? 5 : 7;
-    }
+  const phaseDates = [
+    ["2025-12-20",8],
+    ["2026-01-03",4],["2026-01-10",6],["2026-01-18",8],["2026-01-26",2],
+    ["2026-02-01",4],["2026-02-09",6],["2026-02-17",8],["2026-02-24",2],
+    ["2026-03-03",4],["2026-03-11",6],["2026-03-19",8],["2026-03-25",2],
+    ["2026-04-02",4],["2026-04-10",6],["2026-04-17",8],["2026-04-24",2],
+    ["2026-05-01",4],["2026-05-09",6],["2026-05-16",8],["2026-05-23",2],
+    ["2026-05-31",4],["2026-06-08",6],["2026-06-15",8],["2026-06-21",2],
+    ["2026-06-30",4],["2026-07-07",6],["2026-07-14",8],["2026-07-21",2],
+    ["2026-07-29",4],["2026-08-06",6],["2026-08-12",8],["2026-08-20",2],
+    ["2026-08-28",4],["2026-09-04",6],["2026-09-11",8],["2026-09-18",2],
+    ["2026-09-26",4],["2026-10-03",6],["2026-10-10",8],["2026-10-18",2],
+    ["2026-10-26",4],["2026-11-01",6],["2026-11-09",8],["2026-11-17",2],
+    ["2026-11-24",4],["2026-12-01",6],["2026-12-09",8],["2026-12-17",2],
+    ["2026-12-24",4],["2026-12-30",6],
+    ["2027-01-07",8],["2027-01-15",2],["2027-01-22",4],["2027-01-29",6],
+    ["2027-02-06",8],["2027-02-14",2],["2027-02-21",4],["2027-02-28",6],
+    ["2027-03-08",8],["2027-03-15",2],["2027-03-22",4],["2027-03-30",6],
+    ["2027-04-07",8],["2027-04-14",2],["2027-04-21",4],["2027-04-28",6],
+    ["2027-05-06",8],["2027-05-13",2],["2027-05-20",4],["2027-05-28",6],
+    ["2027-06-04",8],["2027-06-11",2],["2027-06-19",4],["2027-06-27",6],
+    ["2027-07-04",8],["2027-07-10",2],["2027-07-18",4],["2027-07-26",6],
+    ["2027-08-02",8],["2027-08-09",2],["2027-08-17",4],["2027-08-25",6],
+    ["2027-08-31",8],["2027-09-07",2],["2027-09-16",4],["2027-09-23",6],
+    ["2027-09-30",8],["2027-10-07",2],["2027-10-15",4],["2027-10-22",6],
+    ["2027-10-29",8],["2027-11-06",2],["2027-11-14",4],["2027-11-21",6],
+    ["2027-11-28",8],["2027-12-06",2],["2027-12-13",4],["2027-12-20",6],
+    ["2027-12-27",8]
+  ];
+  let phase = 7;
+  for (const [phaseDate, phaseValue] of phaseDates) {
+    if (todayKey < phaseDate) break;
+    phase = phaseValue;
   }
+  // Tra due fasi cardinali, la fase intermedia dipende dall'ultimo quarto astronomico raggiunto.
+  if (![8, 2, 4, 6].includes(phase)) phase = 7;
+  const lastPhase = phaseDates.filter(item => item[0] <= todayKey).at(-1);
+  const nextPhase = phaseDates.find(item => item[0] > todayKey);
+  if (lastPhase && nextPhase && ![8,2,4,6].includes(lastPhase[1])) phase = 7;
+  else if (lastPhase && nextPhase && lastPhase[1] === 8) phase = 1;
+  else if (lastPhase && nextPhase && lastPhase[1] === 2) phase = 3;
+  else if (lastPhase && nextPhase && lastPhase[1] === 4) phase = 5;
+  else if (lastPhase && nextPhase && lastPhase[1] === 6) phase = 7;
   return {
     index: lunarIndex,
     phase,
