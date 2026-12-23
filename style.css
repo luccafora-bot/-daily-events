@@ -234,3 +234,6 @@ footer p { margin: 4px 0; }
 .sacra-announcement .rex-figure{width:100%;max-width:150px;margin:auto}
 .sacra-announcement .rex-figure svg{display:block;width:100%;height:auto;max-height:250px}
 @media(max-width:520px){.sacra-announcement{grid-template-columns:82px 1fr;gap:13px;padding:15px}}
+
+.moon-phase{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:12px auto 0;color:inherit}
+.moon-phase svg{display:block;width:100%;height:100%}
