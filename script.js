@@ -163,8 +163,15 @@ function getLunarYearInfo(today) {
 
   const ending = moons[endingIndex];
   const previousMoon = moons[endingIndex - 1];
+  const phaseStart = Date.parse(previousMoon.key + "T12:00:00Z");
+  const phaseEnd = Date.parse(ending.key + "T12:00:00Z");
+  const phaseNow = Date.parse(todayKey + "T12:00:00Z");
+  const phaseProgress = Math.max(0, Math.min(0.999999, (phaseNow - phaseStart) / (phaseEnd - phaseStart)));
+  // Otto icone: 8 = novilunio; 1..7 seguono la crescita e la fase calante.
+  const phase = phaseProgress < 0.0001 ? 8 : Math.min(7, Math.floor(phaseProgress * 8) + 1);
   return {
     index: lunarIndex,
+    phase,
     start: { date: parseEventDate(addDaysToKey(previousMoon.key, 1)), key: addDaysToKey(previousMoon.key, 1) },
     end: ending
   };
@@ -435,6 +442,20 @@ function render(selectedDate = new Date()) {
   document.getElementById("lunar-month").textContent =
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
+  const phaseCell = document.getElementById("moon-phase");
+  const phaseShapes = [
+    '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 1 24 42 A11 18 0 0 0 24 6Z" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 1 24 42Z" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 1 24 42 A18 18 0 0 0 24 6Z" fill="currentColor"/>',
+    '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 0 24 42 A11 18 0 0 1 24 6Z" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 0 24 42Z" fill="currentColor"/>',
+    '<path d="M24 6 A18 18 0 0 0 24 42 A18 18 0 0 1 24 6Z" fill="currentColor"/>'
+  ];
+  const phaseIndex = lunar.phase === 8 ? 7 : lunar.phase - 1;
+  phaseCell.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>' + phaseShapes[phaseIndex] + '</svg>';
+  phaseCell.setAttribute("aria-label", "Fase lunare " + lunar.phase + " di 8");
   const lunarName = MONTH_NAMES[index] || (lunar.index + "ª Luna");
   const lunarRange = document.getElementById("lunar-range");
   const lunarStart = formatFullGregorianDate(lunar.start.date);
