@@ -167,8 +167,18 @@ function getLunarYearInfo(today) {
   const phaseEnd = Date.parse(ending.key + "T12:00:00Z");
   const phaseNow = Date.parse(todayKey + "T12:00:00Z");
   const phaseProgress = Math.max(0, Math.min(0.999999, (phaseNow - phaseStart) / (phaseEnd - phaseStart)));
-  // Otto icone: 8 = novilunio; 1..7 seguono la crescita e la fase calante.
-  const phase = phaseProgress < 0.0001 ? 8 : Math.min(7, Math.floor(phaseProgress * 8) + 1);
+  // Le fasi cardinali occupano un solo giorno; le fasi intermedie gli intervalli restanti.
+  const quarter = Math.round(phaseProgress * 4);
+  const quarterDistance = Math.abs(phaseProgress - quarter / 4);
+  let phase;
+  if (quarterDistance < 0.018) {
+    phase = [8, 2, 4, 6, 8][quarter];
+  } else {
+    phase = Math.min(7, Math.floor(phaseProgress * 8) + 1);
+    if (phase === 2 || phase === 4 || phase === 6 || phase === 8) {
+      phase = phaseProgress < 0.25 ? 1 : phaseProgress < 0.5 ? 3 : phaseProgress < 0.75 ? 5 : 7;
+    }
+  }
   return {
     index: lunarIndex,
     phase,
