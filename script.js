@@ -456,16 +456,15 @@ function render(selectedDate = new Date()) {
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
   const phaseCell = document.getElementById("moon-phase");
-  // Base scura = parte non illuminata; la parte illuminata è sempre chiara.
-  // La geometria distingue chiaramente crescente (destra) e calante (sinistra).
+  // L'ombra non viene disegnata: resta visibile il colore del riquadro.
   const phaseShapes = {
-    8: '<circle cx="24" cy="24" r="18" fill="#263044" stroke="currentColor" stroke-width="2.5"/>',
+    8: '<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".8"/>',
     1: '<path d="M24 6 A18 18 0 1 1 24 42 A10 18 0 1 0 24 6Z" fill="currentColor"/>',
-    2: '<path d="M24 6 A18 18 0 0 1 24 42 L24 6Z" fill="currentColor"/><path d="M24 6 A18 18 0 0 0 24 42 L24 6Z" fill="#263044"/>',
-    3: '<circle cx="24" cy="24" r="18" fill="currentColor"/><path d="M24 6 A18 18 0 0 0 24 42 A7 18 0 0 1 24 6Z" fill="#263044"/>',
+    2: '<path d="M24 6 A18 18 0 0 1 24 42 L24 6Z" fill="currentColor"/>',
+    3: '<defs><mask id="gibbousWax"><rect width="48" height="48" fill="white"/><path d="M24 6 A18 18 0 0 0 24 42 A7 18 0 0 1 24 6Z" fill="black"/></mask></defs><circle cx="24" cy="24" r="18" fill="currentColor" mask="url(#gibbousWax)"/>',
     4: '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
-    5: '<circle cx="24" cy="24" r="18" fill="currentColor"/><path d="M24 6 A18 18 0 0 1 24 42 A7 18 0 0 0 24 6Z" fill="#263044"/>',
-    6: '<path d="M24 6 A18 18 0 0 0 24 42 L24 6Z" fill="currentColor"/><path d="M24 6 A18 18 0 0 1 24 42 L24 6Z" fill="#263044"/>',
+    5: '<defs><mask id="gibbousWane"><rect width="48" height="48" fill="white"/><path d="M24 6 A18 18 0 0 1 24 42 A7 18 0 0 0 24 6Z" fill="black"/></mask></defs><circle cx="24" cy="24" r="18" fill="currentColor" mask="url(#gibbousWane)"/>',
+    6: '<path d="M24 6 A18 18 0 0 0 24 42 L24 6Z" fill="currentColor"/>',
     7: '<path d="M24 6 A18 18 0 1 0 24 42 A10 18 0 1 1 24 6Z" fill="currentColor"/>'
   };
   phaseCell.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true">' + phaseShapes[lunar.phase] + '</svg>';
