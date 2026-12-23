@@ -462,9 +462,9 @@ function render(selectedDate = new Date()) {
     8: '<circle cx="24" cy="24" r="18" fill="#263044" stroke="currentColor" stroke-width="2.5"/>',
     1: '<path d="M24 6 A18 18 0 1 1 24 42 A10 18 0 1 0 24 6Z" fill="currentColor"/>',
     2: '<path d="M24 6 A18 18 0 0 1 24 42 L24 6Z" fill="currentColor"/><path d="M24 6 A18 18 0 0 0 24 42 L24 6Z" fill="#263044"/>',
-    3: '<circle cx="24" cy="24" r="18" fill="currentColor"/><circle cx="8" cy="24" r="18" fill="#263044"/>',
+    3: '<defs><clipPath id="gibbousClip"><circle cx="24" cy="24" r="18"/></clipPath></defs><circle cx="24" cy="24" r="18" fill="currentColor"/><circle cx="0" cy="24" r="18" fill="#263044" clip-path="url(#gibbousClip)"/>',
     4: '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
-    5: '<circle cx="24" cy="24" r="18" fill="currentColor"/><circle cx="40" cy="24" r="18" fill="#263044"/>',
+    5: '<defs><clipPath id="gibbousClip"><circle cx="24" cy="24" r="18"/></clipPath></defs><circle cx="24" cy="24" r="18" fill="currentColor"/><circle cx="48" cy="24" r="18" fill="#263044" clip-path="url(#gibbousClip)"/>',
     6: '<path d="M24 6 A18 18 0 0 0 24 42 L24 6Z" fill="currentColor"/><path d="M24 6 A18 18 0 0 1 24 42 L24 6Z" fill="#263044"/>',
     7: '<path d="M24 6 A18 18 0 1 0 24 42 A10 18 0 1 1 24 6Z" fill="currentColor"/>'
   };
