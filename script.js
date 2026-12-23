@@ -163,49 +163,25 @@ function getLunarYearInfo(today) {
 
   const ending = moons[endingIndex];
   const previousMoon = moons[endingIndex - 1];
-  const phaseDates = [
-    ["2025-12-20",8],
-    ["2026-01-03",4],["2026-01-10",6],["2026-01-18",8],["2026-01-26",2],
-    ["2026-02-01",4],["2026-02-09",6],["2026-02-17",8],["2026-02-24",2],
-    ["2026-03-03",4],["2026-03-11",6],["2026-03-19",8],["2026-03-25",2],
-    ["2026-04-02",4],["2026-04-10",6],["2026-04-17",8],["2026-04-24",2],
-    ["2026-05-01",4],["2026-05-09",6],["2026-05-16",8],["2026-05-23",2],
-    ["2026-05-31",4],["2026-06-08",6],["2026-06-15",8],["2026-06-21",2],
-    ["2026-06-30",4],["2026-07-07",6],["2026-07-14",8],["2026-07-21",2],
-    ["2026-07-29",4],["2026-08-06",6],["2026-08-12",8],["2026-08-20",2],
-    ["2026-08-28",4],["2026-09-04",6],["2026-09-11",8],["2026-09-18",2],
-    ["2026-09-26",4],["2026-10-03",6],["2026-10-10",8],["2026-10-18",2],
-    ["2026-10-26",4],["2026-11-01",6],["2026-11-09",8],["2026-11-17",2],
-    ["2026-11-24",4],["2026-12-01",6],["2026-12-09",8],["2026-12-17",2],
-    ["2026-12-24",4],["2026-12-30",6],
-    ["2027-01-07",8],["2027-01-15",2],["2027-01-22",4],["2027-01-29",6],
-    ["2027-02-06",8],["2027-02-14",2],["2027-02-21",4],["2027-02-28",6],
-    ["2027-03-08",8],["2027-03-15",2],["2027-03-22",4],["2027-03-30",6],
-    ["2027-04-07",8],["2027-04-14",2],["2027-04-21",4],["2027-04-28",6],
-    ["2027-05-06",8],["2027-05-13",2],["2027-05-20",4],["2027-05-28",6],
-    ["2027-06-04",8],["2027-06-11",2],["2027-06-19",4],["2027-06-27",6],
-    ["2027-07-04",8],["2027-07-10",2],["2027-07-18",4],["2027-07-26",6],
-    ["2027-08-02",8],["2027-08-09",2],["2027-08-17",4],["2027-08-25",6],
-    ["2027-08-31",8],["2027-09-07",2],["2027-09-16",4],["2027-09-23",6],
-    ["2027-09-30",8],["2027-10-07",2],["2027-10-15",4],["2027-10-22",6],
-    ["2027-10-29",8],["2027-11-06",2],["2027-11-14",4],["2027-11-21",6],
-    ["2027-11-28",8],["2027-12-06",2],["2027-12-13",4],["2027-12-20",6],
-    ["2027-12-27",8]
-  ];
-  let phase = 7;
-  for (const [phaseDate, phaseValue] of phaseDates) {
-    if (todayKey < phaseDate) break;
-    phase = phaseValue;
+  // Istanti astronomici delle quattro fasi principali (US Naval Observatory, UTC).
+  // Convertiamo ogni istante nel giorno civile di Roma prima di assegnare il simbolo.
+  const phaseMoments = [["2026-01-03T10:03Z",4],["2026-01-10T15:48Z",6],["2026-01-18T19:52Z",8],["2026-01-26T04:47Z",2],["2026-02-01T22:09Z",4],["2026-02-09T12:43Z",6],["2026-02-17T12:01Z",8],["2026-02-24T12:27Z",2],["2026-03-03T11:38Z",4],["2026-03-11T09:38Z",6],["2026-03-19T01:23Z",8],["2026-03-25T19:18Z",2],["2026-04-02T02:12Z",4],["2026-04-10T04:51Z",6],["2026-04-17T11:52Z",8],["2026-04-24T02:32Z",2],["2026-05-01T17:23Z",4],["2026-05-09T21:10Z",6],["2026-05-16T20:01Z",8],["2026-05-23T11:11Z",2],["2026-05-31T08:45Z",4],["2026-06-08T10:00Z",6],["2026-06-15T02:54Z",8],["2026-06-21T21:55Z",2],["2026-06-29T23:56Z",4],["2026-07-07T19:29Z",6],["2026-07-14T09:43Z",8],["2026-07-21T11:05Z",2],["2026-07-29T14:36Z",4],["2026-08-06T02:21Z",6],["2026-08-12T17:37Z",8],["2026-08-20T02:46Z",2],["2026-08-28T04:18Z",4],["2026-09-04T07:51Z",6],["2026-09-11T03:27Z",8],["2026-09-18T20:44Z",2],["2026-09-26T16:49Z",4],["2026-10-03T13:25Z",6],["2026-10-10T15:50Z",8],["2026-10-18T16:12Z",2],["2026-10-26T04:12Z",4],["2026-11-01T20:28Z",6],["2026-11-09T07:02Z",8],["2026-11-17T11:48Z",2],["2026-11-24T14:53Z",4],["2026-12-01T06:08Z",6],["2026-12-09T00:52Z",8],["2026-12-17T05:42Z",2],["2026-12-24T01:28Z",4],["2026-12-30T18:59Z",6],["2027-01-07T20:24Z",8],["2027-01-15T20:34Z",2],["2027-01-22T12:17Z",4],["2027-01-29T10:55Z",6],["2027-02-06T15:56Z",8],["2027-02-14T07:58Z",2],["2027-02-20T23:23Z",4],["2027-02-28T05:16Z",6],["2027-03-08T09:29Z",8],["2027-03-15T16:25Z",2],["2027-03-22T10:44Z",4],["2027-03-30T00:54Z",6],["2027-04-06T23:51Z",8],["2027-04-13T22:56Z",2],["2027-04-20T22:27Z",4],["2027-04-28T20:18Z",6],["2027-05-06T10:58Z",8],["2027-05-13T04:44Z",2],["2027-05-20T10:59Z",4],["2027-05-28T13:58Z",6],["2027-06-04T19:40Z",8],["2027-06-11T10:56Z",2],["2027-06-19T00:44Z",4],["2027-06-27T04:54Z",6],["2027-07-04T03:02Z",8],["2027-07-10T18:39Z",2],["2027-07-18T15:45Z",4],["2027-07-26T16:55Z",6],["2027-08-02T10:05Z",8],["2027-08-09T04:54Z",2],["2027-08-17T07:29Z",4],["2027-08-25T02:27Z",6],["2027-08-31T17:41Z",8],["2027-09-07T18:31Z",2],["2027-09-15T23:03Z",4],["2027-09-23T10:20Z",6],["2027-09-30T02:36Z",8],["2027-10-07T11:47Z",2],["2027-10-15T13:47Z",4],["2027-10-22T17:29Z",6],["2027-10-29T13:36Z",8],["2027-11-06T08:00Z",2],["2027-11-14T03:26Z",4],["2027-11-21T00:48Z",6],["2027-11-28T03:24Z",8],["2027-12-06T05:22Z",2],["2027-12-13T16:09Z",4],["2027-12-20T09:11Z",6],["2027-12-27T20:12Z",8],["2028-01-05T01:40Z",2]].map(([utc, phase]) => ({
+    instant: Date.parse(utc),
+    date: zonedDateKey(new Date(utc)),
+    phase
+  }));
+  const phasesToday = phaseMoments.find(item => item.date === todayKey);
+  const previousPhase = phaseMoments.filter(item => item.date < todayKey).at(-1);
+  let phase;
+  if (phasesToday) {
+    phase = phasesToday.phase;
+  } else if (previousPhase) {
+    phase = previousPhase.phase === 8 ? 1
+      : previousPhase.phase === 2 ? 3
+      : previousPhase.phase === 4 ? 5 : 7;
+  } else {
+    phase = 7;
   }
-  // Tra due fasi cardinali, la fase intermedia dipende dall'ultimo quarto astronomico raggiunto.
-  if (![8, 2, 4, 6].includes(phase)) phase = 7;
-  const lastPhase = phaseDates.filter(item => item[0] <= todayKey).at(-1);
-  const nextPhase = phaseDates.find(item => item[0] > todayKey);
-  if (lastPhase && nextPhase && ![8,2,4,6].includes(lastPhase[1])) phase = 7;
-  else if (lastPhase && nextPhase && lastPhase[1] === 8) phase = 1;
-  else if (lastPhase && nextPhase && lastPhase[1] === 2) phase = 3;
-  else if (lastPhase && nextPhase && lastPhase[1] === 4) phase = 5;
-  else if (lastPhase && nextPhase && lastPhase[1] === 6) phase = 7;
   return {
     index: lunarIndex,
     phase,
@@ -480,19 +456,19 @@ function render(selectedDate = new Date()) {
     MONTH_NAMES[index] || (lunar.index + "ª Luna");
   document.getElementById("lunar-subtitle").textContent = LUNAR_SUBTITLES[lunar.index] || "";
   const phaseCell = document.getElementById("moon-phase");
-  const phaseShapes = [
-    '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 1 24 42 A11 18 0 0 0 24 6Z" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 1 24 42Z" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 1 24 42 A18 18 0 0 0 24 6Z" fill="currentColor"/>',
-    '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 0 24 42 A11 18 0 0 1 24 6Z" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 0 24 42Z" fill="currentColor"/>',
-    '<path d="M24 6 A18 18 0 0 0 24 42 A18 18 0 0 1 24 6Z" fill="currentColor"/>'
-  ];
-  const phaseIndex = lunar.phase === 8 ? 7 : lunar.phase - 1;
-  phaseCell.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>' + phaseShapes[phaseIndex] + '</svg>';
+  const phaseShapes = {
+    8: '<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/>',
+    1: '<path d="M24 6 A18 18 0 0 1 24 42 A11 18 0 0 0 24 6Z" fill="currentColor"/>',
+    2: '<path d="M24 6 A18 18 0 0 1 24 42Z" fill="currentColor"/>',
+    3: '<path d="M24 6 A18 18 0 0 1 24 42 A11 18 0 0 0 24 6Z" fill="currentColor"/>',
+    4: '<circle cx="24" cy="24" r="18" fill="currentColor"/>',
+    5: '<path d="M24 6 A18 18 0 0 0 24 42 A11 18 0 0 1 24 6Z" fill="currentColor"/>',
+    6: '<path d="M24 6 A18 18 0 0 0 24 42Z" fill="currentColor"/>',
+    7: '<path d="M24 6 A18 18 0 0 0 24 42 A11 18 0 0 1 24 6Z" fill="currentColor"/>'
+  };
+  phaseCell.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="currentColor" opacity=".12"/>' + phaseShapes[lunar.phase] + '</svg>';
   phaseCell.setAttribute("aria-label", "Fase lunare " + lunar.phase + " di 8");
+
   const lunarName = MONTH_NAMES[index] || (lunar.index + "ª Luna");
   const lunarRange = document.getElementById("lunar-range");
   const lunarStart = formatFullGregorianDate(lunar.start.date);
