@@ -7,7 +7,7 @@
   <meta name="description" content="Un calendario quotidiano basato sulle lunazioni e sugli eventi del giorno.">
   <title>Daily Events</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=20261223-moon-phase" defer></script>
+  <script src="script.js?v=20261223-phase-dates" defer></script>
 </head>
 <body>
   <main class="page">
@@ -15,7 +15,7 @@
       <p class="brand" id="auc-year">2779 A.U.C.</p>
       <p id="weekday" class="weekday">…</p>
       <h1 id="lunar-month" class="lunar-month">…</h1>
-      <p id="lunar-subtitle" class="lunar-subtitle"></p>
+      <div class="lunar-subtitle-row"><p id="lunar-subtitle" class="lunar-subtitle"></p><div id="moon-phase" class="moon-phase" role="img" aria-label="Fase lunare corrente"></div></div>
       <p id="gregorian-date" class="gregorian-date">Calendario gregoriano · …</p>
       <p id="lunar-range" class="lunar-range"></p>
       <div id="moon-phase" class="moon-phase" role="img" aria-label="Fase lunare corrente"></div>
