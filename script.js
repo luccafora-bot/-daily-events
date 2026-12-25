@@ -253,7 +253,7 @@ function renderLunarAnnouncement(lunar, events) {
   const sacraList = document.getElementById("sacra-events");
   const isFirstQuarter = events.some(event =>
     event.category === "Fase lunare" &&
-    event.title.includes("Nunæ") &&
+    event.title.includes("Nonæ") &&
     event.date === todayKey
   );
   sacraSection.hidden = !isFirstQuarter;
@@ -274,7 +274,7 @@ function renderLunarAnnouncement(lunar, events) {
   const flamenSection = document.getElementById("flamen-announcement");
   flamenSection.hidden = !events.some(event =>
     event.category === "Fase lunare" &&
-    event.title.includes("Plenilunio") &&
+    event.title.includes("Eidus") &&
     event.date === todayKey
   );
 }
