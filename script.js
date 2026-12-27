@@ -305,8 +305,8 @@ function createRitualIntervention(kind) {
   const figure = document.createElement("div");
   figure.className = "ritual-figure";
   const image = document.createElement("img");
-  image.src = kind === "flamen" ? "flamine-diale.png" : "rex.png";
-  image.alt = kind === "flamen" ? "Flamine diale con montone sacrificale" : "Re dei Sacra durante il rito degli Agonalia Ianuarias";
+  image.src = kind === "flamen" ? "flamine-diale.png" : kind === "reges" ? "reges.png" : "rex.png";
+  image.alt = kind === "flamen" ? "Flamine diale con montone sacrificale" : kind === "reges" ? "Re e Regina dei Sacra" : "Re dei Sacra durante il rito degli Agonalia Ianuarias";
   figure.append(image);
   const copy = document.createElement("div");
   const heading = document.createElement("h4");
