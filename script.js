@@ -271,12 +271,6 @@ function renderLunarAnnouncement(lunar, events) {
     });
   }
 
-  const flamenSection = document.getElementById("flamen-announcement");
-  flamenSection.hidden = !events.some(event =>
-    event.category === "Fase lunare" &&
-    event.title.includes("Plenilunio") &&
-    event.date === todayKey
-  );
 }
 function formatFullGregorianDate(date) {
   return new Intl.DateTimeFormat("it-IT", {
