@@ -305,8 +305,8 @@ function createRitualIntervention(kind) {
   const figure = document.createElement("div");
   figure.className = "ritual-figure";
   const image = document.createElement("img");
-  image.src = kind === "flamen" ? "flamine-diale.png" : "reges.png";
-  image.alt = kind === "flamen" ? "Flamine diale con montone sacrificale" : "Re e Regina dei Sacra";
+  image.src = kind === "flamen" ? "flamine-diale.png" : "rex.png";
+  image.alt = kind === "flamen" ? "Flamine diale con montone sacrificale" : "Re dei Sacra durante il rito degli Agonalia Ianuarias";
   figure.append(image);
   const copy = document.createElement("div");
   const heading = document.createElement("h4");
@@ -314,6 +314,9 @@ function createRitualIntervention(kind) {
   if (kind === "flamen") {
     heading.textContent = "Intervento del Flamine Diale";
     paragraph.textContent = "Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.";
+  } else if (kind === "agonalia") {
+    heading.textContent = "Agone?";
+    paragraph.textContent = "Nella Reggia, il Re dei Sacra immola un montone nero indomito a Ianus. Un aruspice ne ispeziona il fegato.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
@@ -379,6 +382,8 @@ function makeEventCard(event, upcoming = false) {
     card.append(createRitualIntervention("flamen"));
   } else if (event.title.trim() === "Kalendæ") {
     card.append(createRitualIntervention("reges"));
+  } else if (event.title.trim() === "Agonalia Ianuarias") {
+    card.append(createRitualIntervention("agonalia"));
   }
   containerSafeSource(card, event);
   return card;
