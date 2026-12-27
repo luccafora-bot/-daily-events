@@ -305,6 +305,30 @@ function formatEventDate(dateKey) {
   }).format(parseEventDate(dateKey));
 }
 
+function createRitualIntervention(kind) {
+  const intervention = document.createElement("section");
+  intervention.className = "ritual-intervention " + (kind === "flamen" ? "flamen-intervention" : "reges-intervention");
+  const figure = document.createElement("div");
+  figure.className = "ritual-figure";
+  const image = document.createElement("img");
+  image.src = kind === "flamen" ? "flamine-diale.png" : "reges.png";
+  image.alt = kind === "flamen" ? "Flamine diale con montone sacrificale" : "Re e Regina dei Sacra";
+  figure.append(image);
+  const copy = document.createElement("div");
+  const heading = document.createElement("h4");
+  const paragraph = document.createElement("p");
+  if (kind === "flamen") {
+    heading.textContent = "Intervento del Flamine Diale";
+    paragraph.textContent = "Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.";
+  } else {
+    heading.textContent = "Intervento del Re e della Regina dei Sacra";
+    paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra offre delle focacce a Ianus Pater.";
+  }
+  copy.append(heading, paragraph);
+  intervention.append(figure, copy);
+  return intervention;
+}
+
 function makeEventCard(event, upcoming = false) {
   const card = document.createElement("article");
   card.className = upcoming ? "upcoming-card" : "event-card";
@@ -351,6 +375,11 @@ function makeEventCard(event, upcoming = false) {
     const description = document.createElement("p");
     description.textContent = event.description;
     card.append(description);
+  }
+  if (event.title === "Eides (Plenilunio)") {
+    card.append(createRitualIntervention("flamen"));
+  } else if (event.title === "Kalendæ") {
+    card.append(createRitualIntervention("reges"));
   }
   if (event.time) {
     const time = document.createElement("p");
