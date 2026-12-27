@@ -316,7 +316,7 @@ function createRitualIntervention(kind) {
     paragraph.textContent = "Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
-    paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra offre delle focacce a Ianus Pater.";
+    paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
   }
   copy.append(heading, paragraph);
   intervention.append(figure, copy);
