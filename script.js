@@ -389,6 +389,27 @@ function makeEventCard(event, upcoming = false) {
   return card;
 }
 
+function addRecurringAgonalia(events) {
+  const generated = [];
+  events.forEach(event => {
+    if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
+    const lunar = getLunarYearInfo(parseEventDate(event.date));
+    if (lunar.index !== 11) return;
+    const agonaliaDate = addDaysToKey(event.date, -4);
+    if (events.some(existing => existing.title === "Agonalia Ianuarias" && existing.date === agonaliaDate)) return;
+    generated.push({
+      date: agonaliaDate,
+      title: "Agonalia Ianuarias",
+      category: "Calendario romano",
+      description: "",
+      recurring: true
+    });
+  });
+  return events.concat(generated).sort((a,b) =>
+    (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00"))
+  );
+}
+
 function containerSafeSource(card, event) {
   if (!event.sourceUrl) return;
   const source = document.createElement("a");
@@ -408,9 +429,8 @@ async function showEvents(todayKey, lunar) {
     const response = await fetch("events.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Archivio eventi non disponibile.");
     const events = await response.json();
-    const sorted = events
-      .filter(event => /^\d{4}-\d{2}-\d{2}$/.test(event.date))
-      .sort((a, b) => (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00")));
+    const validEvents = events.filter(event => /^\d{4}-\d{2}-\d{2}$/.test(event.date));
+    const sorted = addRecurringAgonalia(validEvents);
 
     renderLunarAnnouncement(lunar, sorted);
     todayContainer.replaceChildren();
