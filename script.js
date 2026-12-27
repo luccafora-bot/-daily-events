@@ -248,7 +248,7 @@ function renderLunarAnnouncement(lunar, events) {
     });
   }
 
-  // Annuncio del Re dei Sacra: indipendente dalle Kalendae, al primo quarto.
+  // Annuncio del Re dei Sacra: al primo quarto.
   const sacraSection = document.getElementById("sacra-announcement");
   const sacraList = document.getElementById("sacra-events");
   const isFirstQuarter = events.some(event =>
