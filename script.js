@@ -253,7 +253,7 @@ function renderLunarAnnouncement(lunar, events) {
   const sacraList = document.getElementById("sacra-events");
   const isFirstQuarter = events.some(event =>
     event.category === "Fase lunare" &&
-    event.title.includes("Nunæ") &&
+    event.title.trim().toLocaleLowerCase("it") === "nonæ" &&
     event.date === todayKey
   );
   sacraSection.hidden = !isFirstQuarter;
@@ -370,15 +370,15 @@ function makeEventCard(event, upcoming = false) {
     description.textContent = event.description;
     card.append(description);
   }
-  if (event.title === "Eides (Plenilunio)") {
-    card.append(createRitualIntervention("flamen"));
-  } else if (event.title === "Kalendæ") {
-    card.append(createRitualIntervention("reges"));
-  }
   if (event.time) {
     const time = document.createElement("p");
     time.textContent = "Ora di Roma: " + event.time;
     card.append(time);
+  }
+  if (event.category === "Fase lunare" && event.title.trim() === "Eides") {
+    card.append(createRitualIntervention("flamen"));
+  } else if (event.title.trim() === "Kalendæ") {
+    card.append(createRitualIntervention("reges"));
   }
   containerSafeSource(card, event);
   return card;
