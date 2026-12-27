@@ -375,7 +375,7 @@ function makeEventCard(event, upcoming = false) {
     time.textContent = "Ora di Roma: " + event.time;
     card.append(time);
   }
-  if (event.category === "Fase lunare" && event.title.trim() === "Eides") {
+  if (event.category === "Fase lunare" && event.title.trim() === "Eidus") {
     card.append(createRitualIntervention("flamen"));
   } else if (event.title.trim() === "Kalendæ") {
     card.append(createRitualIntervention("reges"));
