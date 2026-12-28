@@ -329,6 +329,42 @@ function createRitualIntervention(kind) {
   }
   copy.append(heading, paragraph);
   intervention.append(figure, copy);
+  if (kind === "carmentale") {
+    const audio = document.createElement("audio");
+    audio.src = "moonlight_sonata_goccia.mp3";
+    audio.preload = "auto";
+    audio.setAttribute("aria-hidden", "true");
+    intervention.append(audio);
+    let attempted = false;
+    const playAudio = () => {
+      if (attempted) return;
+      attempted = true;
+      const playback = audio.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          attempted = false;
+          const retry = () => {
+            if (attempted) return;
+            attempted = true;
+            audio.play().catch(() => { attempted = false; });
+          };
+          document.addEventListener("pointerdown", retry, { once: true });
+          document.addEventListener("keydown", retry, { once: true });
+        });
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          playAudio();
+          observer.disconnect();
+        }
+      }, { threshold: 0.35 });
+      observer.observe(intervention);
+    } else {
+      playAudio();
+    }
+  }
   return intervention;
 }
 
