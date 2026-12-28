@@ -309,7 +309,8 @@ function createRitualIntervention(kind) {
     flamen: { src: "flamine-diale.png", alt: "Flamine diale con montone sacrificale" },
     reges: { src: "reges.png", alt: "Re e Regina dei Sacra" },
     agonalia: { src: "rex.png", alt: "Re dei Sacra durante il rito degli Agonalia Ianuarias" },
-    carmentale: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" }
+    carmentale: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" },
+    carmentaleII: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" }
   };
   const ritualImage = ritualImages[kind] || ritualImages.agonalia;
   image.src = ritualImage.src;
