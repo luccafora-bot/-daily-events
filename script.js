@@ -327,6 +327,9 @@ function createRitualIntervention(kind) {
   } else if (kind === "carmentale") {
     heading.textContent = "Camena mihi insece versutum...";
     paragraph.textContent = "Il Flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il suo sacello sul Capitolio. Al laghetto di Iuturna, le Vestali attingono acqua purificatoria e lasciano offerte di fiori.";
+  } else if (kind === "carmentaleII") {
+    heading.textContent = "Antevorta e Postvorta!";
+    paragraph.textContent = "Il Flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il suo sacello sul Capitolio. Le signore di alto rango sfilano orgogliosamente per la città in risció (carpenta).";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
@@ -430,8 +433,10 @@ function makeEventCard(event, upcoming = false) {
     card.append(createRitualIntervention("reges"));
   } else if (event.title.trim() === "Agonalia Ianuarias") {
     card.append(createRitualIntervention("agonalia"));
-  } else if (event.title.trim() === "Carmentalia Iutunalia") {
+  } else if (event.title.trim() === "Carmentalia Iuturnalia") {
     card.append(createRitualIntervention("carmentale"));
+  } else if (event.title.trim() === "Carmentalia (II)") {
+    card.append(createRitualIntervention("carmentaleII"));
   }
   containerSafeSource(card, event);
   return card;
@@ -445,9 +450,10 @@ function addRecurringAgonalia(events) {
     if (lunar.index !== 11) return;
     [
       { title: "Agonalia Ianuarias", daysBefore: 4 },
-      { title: "Carmentalia Iutunalia", daysBefore: 2 }
+      { title: "Carmentalia Iuturnalia", daysBefore: 2 },
+      { title: "Carmentalia (II)", daysAfter: 2 }
     ].forEach(rule => {
-      const recurringDate = addDaysToKey(event.date, -rule.daysBefore);
+      const recurringDate = addDaysToKey(event.date, rule.daysAfter ?? -rule.daysBefore);
       if (events.some(existing => existing.title === rule.title && existing.date === recurringDate)) return;
       generated.push({
         date: recurringDate,
