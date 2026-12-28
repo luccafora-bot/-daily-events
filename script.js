@@ -308,7 +308,8 @@ function createRitualIntervention(kind) {
   const ritualImages = {
     flamen: { src: "flamine-diale.png", alt: "Flamine diale con montone sacrificale" },
     reges: { src: "reges.png", alt: "Re e Regina dei Sacra" },
-    agonalia: { src: "rex.png", alt: "Re dei Sacra durante il rito degli Agonalia Ianuarias" }
+    agonalia: { src: "rex.png", alt: "Re dei Sacra durante il rito degli Agonalia Ianuarias" },
+    carmentale: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" }
   };
   const ritualImage = ritualImages[kind] || ritualImages.agonalia;
   image.src = ritualImage.src;
@@ -323,6 +324,9 @@ function createRitualIntervention(kind) {
   } else if (kind === "agonalia") {
     heading.textContent = "Agone?";
     paragraph.textContent = "Nella Reggia, il Re dei Sacra immola un montone nero indomito a Ianus. Un aruspice ne ispeziona il fegato.";
+  } else if (kind === "carmentale") {
+    heading.textContent = "Camena mihi insece versutum...";
+    paragraph.textContent = "Il Flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il suo sacello sul Capitolio. Al laghetto di Iuturna, le Vestali attingono acqua purificatoria e lasciano offerte di fiori.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
@@ -426,6 +430,8 @@ function makeEventCard(event, upcoming = false) {
     card.append(createRitualIntervention("reges"));
   } else if (event.title.trim() === "Agonalia Ianuarias") {
     card.append(createRitualIntervention("agonalia"));
+  } else if (event.title.trim() === "Carmentalia Iutunalia") {
+    card.append(createRitualIntervention("carmentale"));
   }
   containerSafeSource(card, event);
   return card;
@@ -437,14 +443,19 @@ function addRecurringAgonalia(events) {
     if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
     const lunar = getLunarYearInfo(parseEventDate(event.date));
     if (lunar.index !== 11) return;
-    const agonaliaDate = addDaysToKey(event.date, -4);
-    if (events.some(existing => existing.title === "Agonalia Ianuarias" && existing.date === agonaliaDate)) return;
-    generated.push({
-      date: agonaliaDate,
-      title: "Agonalia Ianuarias",
-      category: "Calendario romano",
-      description: "",
-      recurring: true
+    [
+      { title: "Agonalia Ianuarias", daysBefore: 4 },
+      { title: "Carmentalia Iutunalia", daysBefore: 2 }
+    ].forEach(rule => {
+      const recurringDate = addDaysToKey(event.date, -rule.daysBefore);
+      if (events.some(existing => existing.title === rule.title && existing.date === recurringDate)) return;
+      generated.push({
+        date: recurringDate,
+        title: rule.title,
+        category: "Calendario romano",
+        description: "",
+        recurring: true
+      });
     });
   });
   return events.concat(generated).sort((a,b) =>
