@@ -320,7 +320,7 @@ function createRitualIntervention(kind) {
   const heading = document.createElement("h4");
   const paragraph = document.createElement("p");
   if (kind === "flamen") {
-    heading.textContent = "Intervento del Flamine Diale";
+    heading.textContent = "Salve Iuppiter Lucetie!";
     paragraph.textContent = "Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.";
   } else if (kind === "agonalia") {
     heading.textContent = "Agone?";
