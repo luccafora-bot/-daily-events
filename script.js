@@ -376,6 +376,99 @@ function createRitualIntervention(kind) {
   return intervention;
 }
 
+
+const HARUSPICINA_RESPONSES = [
+  { text: "Omnia bene evenient.", meaning: "Ogni cosa avrà buon esito.", favorable: true },
+  { text: "Ianus favet.", meaning: "Giano è propizio.", favorable: true },
+  { text: "Felix omen.", meaning: "Presagio fortunato.", favorable: true },
+  { text: "Bona auspicia.", meaning: "Auspici favorevoli.", favorable: true },
+  { text: "Spes est.", meaning: "Vi è speranza.", favorable: true },
+  { text: "Pater bifrons favet.", meaning: "Il Padre bifronte è propizio.", favorable: true },
+  { text: "Auspicia optima.", meaning: "Ottimi auspici.", favorable: true },
+  { text: "Pax et prosperitas.", meaning: "Pace e prosperità.", favorable: true },
+  { text: "Dii fausta portendunt.", meaning: "Gli dèi annunciano eventi favorevoli.", favorable: true },
+  { text: "Cautio est.", meaning: "È necessaria cautela.", favorable: false },
+  { text: "Impedimenta videntur.", meaning: "Si profilano ostacoli.", favorable: false },
+  { text: "Malum omen.", meaning: "Presagio infausto.", favorable: false },
+  { text: "Dies difficilis.", meaning: "Si prospetta una giornata difficile.", favorable: false }
+];
+
+function createLiverSketch(anomalous) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 320 220");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", anomalous ? "Schizzo di fegato ovino con anomalie" : "Schizzo di fegato ovino");
+  const addPath = (d, fill, stroke, width) => {
+    const el = document.createElementNS(ns, "path");
+    el.setAttribute("d", d); el.setAttribute("fill", fill || "none");
+    if (stroke) el.setAttribute("stroke", stroke);
+    if (width) el.setAttribute("stroke-width", width);
+    el.setAttribute("stroke-linecap", "round"); el.setAttribute("stroke-linejoin", "round");
+    svg.append(el);
+  };
+  addPath("M42 112 C48 69 91 43 139 52 C165 28 220 38 247 64 C273 87 282 119 259 145 C240 166 207 166 181 158 C150 181 104 176 75 155 C54 141 38 132 42 112Z", "#a96f55", "#593d32", 4);
+  ["M139 54 C130 79 130 111 143 151","M145 104 C176 86 207 79 248 86","M143 108 C113 99 86 105 60 121","M179 157 C193 132 207 111 230 96","M100 70 C117 81 126 94 132 111"].forEach(d => addPath(d,"none","#70483c",2.4));
+  if (anomalous) {
+    [["M84 88 C72 78 77 67 91 70 C103 73 103 86 94 93Z","#57352f"],["M190 61 C204 49 218 58 213 70 C208 81 195 77 190 61Z","#6b302c"],["M232 119 l13 -9 8 14 -13 10Z","#4e302d"],["M116 145 C105 135 111 124 123 128 C135 132 132 145 116 145Z","#59342f"]].forEach(([d,c])=>addPath(d,c));
+    addPath("M162 69 l-8 15 11 8 -9 14 12 8 -8 15","none","#3f2926",4);
+  }
+  return svg;
+}
+
+function getDailyHaruspicyResponse() {
+  const today = zonedDateKey(new Date());
+  const key = "daily-events-haruspicy-" + today;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved !== null) {
+      const index = Number(saved);
+      if (Number.isInteger(index) && index >= 0 && index < HARUSPICINA_RESPONSES.length) return HARUSPICINA_RESPONSES[index];
+    }
+    const index = Math.floor(Math.random() * HARUSPICINA_RESPONSES.length);
+    localStorage.setItem(key, String(index));
+    return HARUSPICINA_RESPONSES[index];
+  } catch (error) {
+    if (!window.haruspicyFallback || window.haruspicyFallback.date !== today) {
+      window.haruspicyFallback = { date: today, index: Math.floor(Math.random() * HARUSPICINA_RESPONSES.length) };
+    }
+    return HARUSPICINA_RESPONSES[window.haruspicyFallback.index];
+  }
+}
+
+function openHaruspicyPopup() {
+  let overlay = document.getElementById("haruspicy-modal");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "haruspicy-modal";
+    overlay.className = "haruspicy-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "haruspicy-title");
+    const panel = document.createElement("section");
+    panel.className = "haruspicy-panel";
+    const close = document.createElement("button");
+    close.className = "haruspicy-close"; close.type = "button"; close.textContent = "×";
+    close.setAttribute("aria-label", "Chiudi");
+    close.addEventListener("click", () => overlay.remove());
+    const heading = document.createElement("h2"); heading.id = "haruspicy-title"; heading.textContent = "Haruspicina";
+    const intro = document.createElement("p"); intro.className = "haruspicy-intro"; intro.textContent = "Il responso delle viscere";
+    const drawing = document.createElement("div"); drawing.className = "haruspicy-liver";
+    const result = document.createElement("p"); result.className = "haruspicy-result";
+    const translation = document.createElement("p"); translation.className = "haruspicy-translation";
+    panel.append(close, heading, intro, drawing, result, translation);
+    overlay.append(panel);
+    overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+    document.body.append(overlay);
+  }
+  const response = getDailyHaruspicyResponse();
+  overlay.querySelector(".haruspicy-panel").classList.toggle("unfavorable", !response.favorable);
+  overlay.querySelector(".haruspicy-liver").replaceChildren(createLiverSketch(!response.favorable));
+  overlay.querySelector(".haruspicy-result").textContent = response.text;
+  overlay.querySelector(".haruspicy-translation").textContent = response.meaning;
+  overlay.hidden = false;
+}
+
 function makeEventCard(event, upcoming = false) {
   const card = document.createElement("article");
   card.className = upcoming ? "upcoming-card" : "event-card";
@@ -434,6 +527,12 @@ function makeEventCard(event, upcoming = false) {
     card.append(createRitualIntervention("reges"));
   } else if (event.title.trim() === "Agonalia Ianuarias") {
     card.append(createRitualIntervention("agonalia"));
+    const haruspicyButton = document.createElement("button");
+    haruspicyButton.type = "button";
+    haruspicyButton.className = "haruspicy-button";
+    haruspicyButton.textContent = "Haruspicina";
+    haruspicyButton.addEventListener("click", openHaruspicyPopup);
+    card.append(haruspicyButton);
   } else if (event.title.trim() === "Carmentalia Iuturnalia") {
     card.append(createRitualIntervention("carmentale"));
   } else if (event.title.trim() === "Carmentalia (II)") {
