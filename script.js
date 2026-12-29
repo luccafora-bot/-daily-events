@@ -321,16 +321,16 @@ function createRitualIntervention(kind) {
   const paragraph = document.createElement("p");
   if (kind === "flamen") {
     heading.textContent = "Salve Iuppiter Lucetie!";
-    paragraph.textContent = "Il flamine ascende sulla sommità del Capitolio per immolare un montone a Giove Ottimo Massimo.";
+    paragraph.textContent = "Il flamine Diale ascende sulla sommità del Capitolio per immolare un montone bianco per Giove Ottimo Massimo.";
   } else if (kind === "agonalia") {
     heading.textContent = "Agone?";
-    paragraph.textContent = "Nella Reggia, il Re dei Sacra immola un montone nero indomito a Ianus. Un aruspice ne ispeziona il fegato.";
+    paragraph.textContent = "Nella Reggia, il Re dei Sacra immola un indomito montone nero per Ianus Bifrons. Un aruspice etrusco ne ispeziona il fegato.";
   } else if (kind === "carmentale") {
     heading.textContent = "Camena mihi insece versutum...";
-    paragraph.textContent = "Il Flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il suo sacello sul Capitolio. Al laghetto di Iuturna, le Vestali attingono acqua purificatoria e lasciano offerte di fiori.";
+    paragraph.textContent = "Il flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il sacello di lei sul Capitolio. Le Vestali attingono acqua purificatoria dal laghetto di Iuturna e lasciano offerte di fiori alla sorgente.";
   } else if (kind === "carmentaleII") {
     heading.textContent = "Antevorta e Postvorta!";
-    paragraph.textContent = "Il Flamine Carmentale porta offerte di miele, latte e vino a Carmenta presso il suo sacello sul Capitolio. Le signore di alto rango sfilano orgogliosamente per la città in risció (carpenta).";
+    paragraph.textContent = "Il flamine Carmentale rinnova le offerte di miele, latte e vino a Carmenta presso il sacello di lei sul Capitolio. Le signore di alto rango sfilano orgogliosamente per l'Urbe in risció (lat. carpenta).";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
