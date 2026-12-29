@@ -302,3 +302,20 @@ footer p { margin: 4px 0; }
   .ritual-intervention{grid-template-columns:76px minmax(0,1fr);gap:12px}
   .ritual-figure{max-width:76px}
 }
+
+
+/* Haruspicina: responso quotidiano in forma di piccolo oracolo. */
+.haruspicy-button{display:block;margin:18px 0 0 auto;padding:10px 18px;border:1px solid #8b5a2b;border-radius:3px;background:#eee8d9;color:#593d32;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.haruspicy-button:hover{background:#e4d8c3}
+.haruspicy-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(20,22,27,.72)}
+.haruspicy-panel{position:relative;width:min(100%,430px);padding:30px 28px 27px;border:1px solid #b9a887;border-radius:4px;background:radial-gradient(ellipse at center,#fbf5e7 0%,#eee2c9 100%);box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:center;color:#382e27}
+.haruspicy-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#665447;font:30px/1 Georgia,serif;cursor:pointer}
+.haruspicy-panel h2{margin:0;font:400 32px Georgia,serif}
+.haruspicy-intro{margin:7px 0 8px;color:#806b55;font:italic 14px Georgia,serif}
+.haruspicy-liver{width:min(100%,300px);margin:0 auto 8px}
+.haruspicy-liver svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 3px rgba(65,38,27,.18))}
+.haruspicy-result{margin:7px 0 5px;color:#7b2430;font:italic 25px Georgia,serif}
+.haruspicy-translation{margin:0;color:#665447;font:13px/1.5 Arial,sans-serif}
+.haruspicy-panel.unfavorable{background:radial-gradient(ellipse at center,#f2e5d8 0%,#dfc9b7 100%)}
+.haruspicy-panel.unfavorable .haruspicy-result{color:#762b24}
+@media(max-width:480px){.haruspicy-panel{padding:27px 19px 22px}.haruspicy-panel h2{font-size:29px}.haruspicy-result{font-size:22px}}
