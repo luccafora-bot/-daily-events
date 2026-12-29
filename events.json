@@ -4,7 +4,7 @@
     "time": "21:24",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -13,7 +13,7 @@
     "time": "16:55",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -22,7 +22,7 @@
     "time": "21:34",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -31,7 +31,7 @@
     "time": "13:17",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -40,7 +40,7 @@
     "time": "16:56",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -58,7 +58,7 @@
     "time": "17:32",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -67,7 +67,7 @@
     "time": "08:58",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -85,7 +85,7 @@
     "time": "00:23",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -94,7 +94,7 @@
     "time": "10:29",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -103,7 +103,7 @@
     "time": "18:09",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -112,7 +112,7 @@
     "time": "17:25",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -121,7 +121,7 @@
     "time": "21:24",
     "title": "Equinozio di primavera",
     "category": "Equinozio",
-    "description": "Equinozio di primavera (ora civile di Roma).",
+    "description": "Cambio di stagione: le giornate cominciano ad essere più lunghe delle notti.",
     "source": "timeanddate.com, Seasons in UTC 2027",
     "sourceUrl": "https://www.timeanddate.com/calendar/seasons.html?n=268"
   },
@@ -130,7 +130,7 @@
     "time": "11:43",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -139,7 +139,7 @@
     "time": "01:51",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -148,7 +148,7 @@
     "time": "19:42",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -157,7 +157,7 @@
     "time": "00:56",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -166,7 +166,7 @@
     "time": "00:27",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -175,7 +175,7 @@
     "time": "12:58",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -184,7 +184,7 @@
     "time": "20:14",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -193,7 +193,7 @@
     "time": "06:43",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -202,7 +202,7 @@
     "time": "12:59",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -211,7 +211,7 @@
     "time": "21:40",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -220,7 +220,7 @@
     "time": "20:41",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -229,7 +229,7 @@
     "time": "12:56",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -238,7 +238,7 @@
     "time": "02:44",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -247,7 +247,7 @@
     "time": "16:10",
     "title": "Solstizio d'estate",
     "category": "Solstizio",
-    "description": "Solstizio d'estate (ora civile di Roma).",
+    "description": "Cambio di stagione: le giornate cominciano a riaccorciarsi.",
     "source": "timeanddate.com, Seasons in UTC 2027",
     "sourceUrl": "https://www.timeanddate.com/calendar/seasons.html?n=268"
   },
@@ -256,7 +256,7 @@
     "time": "05:02",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -265,7 +265,7 @@
     "time": "20:48",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -274,7 +274,7 @@
     "time": "20:39",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -283,7 +283,7 @@
     "time": "17:44",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -301,7 +301,7 @@
     "time": "12:05",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -319,7 +319,7 @@
     "time": "20:26",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -328,7 +328,7 @@
     "time": "06:54",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -355,7 +355,7 @@
     "time": "09:28",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -364,7 +364,7 @@
     "time": "19:41",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -373,7 +373,7 @@
     "time": "19:44",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -382,7 +382,7 @@
     "time": "20:31",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -391,7 +391,7 @@
     "time": "01:03",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -400,7 +400,7 @@
     "time": "08:01",
     "title": "Equinozio d'autunno",
     "category": "Equinozio",
-    "description": "Equinozio d'autunno (ora civile di Roma).",
+    "description": "Cambio di stagione: le giornate cominciano ad essere piu corte delle notti.",
     "source": "timeanddate.com, Seasons in UTC 2027",
     "sourceUrl": "https://www.timeanddate.com/calendar/seasons.html?n=268"
   },
@@ -409,7 +409,7 @@
     "time": "04:36",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -418,7 +418,7 @@
     "time": "18:52",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -427,7 +427,7 @@
     "time": "13:47",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -436,7 +436,7 @@
     "time": "15:47",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -445,7 +445,7 @@
     "time": "15:36",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -454,7 +454,7 @@
     "time": "18:07",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -463,7 +463,7 @@
     "time": "08:59",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -472,7 +472,7 @@
     "time": "04:25",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -481,7 +481,7 @@
     "time": "04:24",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -490,7 +490,7 @@
     "time": "16:40",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -499,7 +499,7 @@
     "time": "06:22",
     "title": "Nonæ",
     "category": "Fase lunare",
-    "description": "Primo quarto astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Primo quarto di luna astronomico.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -508,7 +508,7 @@
     "time": "17:08",
     "title": "Eidus",
     "category": "Fase lunare",
-    "description": "Plenilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Plenilunio astronomico. Culmine della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -517,7 +517,7 @@
     "time": "03:42",
     "title": "Solstizio d'inverno",
     "category": "Solstizio",
-    "description": "Solstizio d'inverno (ora civile di Roma).",
+    "description": "Cambio di stagione: le giornate cominciano a riallungarsi.",
     "source": "timeanddate.com, Seasons in UTC 2027",
     "sourceUrl": "https://www.timeanddate.com/calendar/seasons.html?n=268"
   },
@@ -526,7 +526,7 @@
     "time": "21:12",
     "title": "Novilunio",
     "category": "Fase lunare",
-    "description": "Novilunio astronomico. ora civile di Roma (Europe/Rome).",
+    "description": "Novilunio astronomico. Conclusione della lunazione corrente.",
     "source": "Royal Observatory of Belgium, Moon phases 2027",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   },
@@ -535,7 +535,7 @@
     "time": "16:46",
     "title": "Kalendæ",
     "category": "Calendario romano",
-    "description": "Primissima falce di Luna. visibile a Ovest dopo il tramonto solare.",
+    "description": "Primissima falce di Luna, visibile a Ovest dopo il tramonto solare.",
     "source": "Calendario lunare",
     "sourceUrl": "https://robinfo.oma.be/en/astro-info/moon/moon-phases-2027/"
   }
