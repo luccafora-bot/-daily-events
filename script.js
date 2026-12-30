@@ -333,7 +333,7 @@ function createRitualIntervention(kind) {
     heading.textContent = "Antevorta e Postvorta!";
     paragraph.textContent = "Il flamine Carmentale rinnova le offerte di miele, latte e vino a Carmenta presso il sacello di lei sul Capitolio. Le signore di alto rango sfilano orgogliosamente per l'Urbe in risció (lat. carpenta).";
   } else if (kind === "arvali") {
-    heading.textContent = "La semina è conclusa!";
+    heading.textContent = "La semina del farro è conclusa!";
     paragraph.textContent = "Il flamine cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi, una coppia di sacerdoti semoni esegue il medesimo rito.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
