@@ -275,8 +275,8 @@ footer p { margin: 4px 0; }
   align-self:center !important;
   position:static !important;
   transform:none !important;
-  width:1.15em !important;
-  height:1.15em !important;
+  width:2.8em !important;
+  height:2.8em !important;
   margin:0 !important;
 }
 #date-panel .weekday-row #moon-phase svg{width:100% !important;height:100% !important}
