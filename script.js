@@ -4,8 +4,8 @@ const TIME_ZONE = "Europe/Rome";
 const MONTH_NAMES = [
   "Prima Luna", "Seconda Luna", "Terza Luna", "Quarta Luna",
   "Quinta Luna", "Sesta Luna", "Settima Luna", "Ottava Luna",
-  "Nona Luna", "Decima Luna", "Undicesima Luna", "Dodicesima Luna",
-  "Tredicesima Luna"
+  "Nona Luna", "Decima Luna", "Decimoprima Luna", "Decimoseconda Luna",
+  "Decimoterza Luna"
 ];
 const LUNAR_SUBTITLES = {1:"Martius (etr. Velcinatus)",2:"Aprilis (etr. Cabreas)",3:"Maius (etr. Ampiles)",4:"Iunius (etr. Aclus)",5:"Quintilis (etr. Traneus)",6:"Sextilis (etr. Hermius)",7:"September (etr. Celius)",8:"October (etr. Chosfer)",9:"November",10:"December",11:"Ianuarius",12:"Februarius",13:"Mercedonius"};
 
