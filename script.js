@@ -529,6 +529,11 @@ function makeEventCard(event, upcoming = false) {
     card.append(createRitualIntervention("flamen"));
   } else if (event.title.trim() === "Kalendæ") {
     card.append(createRitualIntervention("reges"));
+    if (getLunarYearInfo(parseEventDate(event.date)).index === 11) {
+      const strenuaGifts = document.createElement("p");
+      strenuaGifts.textContent = "Ci si scambiano doni quali rametti dal bosco sacro di Strenua, fichi, datteri e miele.";
+      card.append(strenuaGifts);
+    }
   } else if (event.title.trim() === "Agonalia Ianuarias") {
     card.append(createRitualIntervention("agonalia"));
     const haruspicyButton = document.createElement("button");
