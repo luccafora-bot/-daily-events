@@ -311,6 +311,7 @@ function createRitualIntervention(kind) {
     agonalia: { src: "rex.png", alt: "Re dei Sacra durante il rito degli Agonalia Ianuarias" },
     carmentale: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" },
     carmentaleII: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" },
+    vestales: { src: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 180%22%3E%3Crect width=%22240%22 height=%22180%22 fill=%22%23eee8d9%22/%3E%3Cpath d=%22M30 60 Q60 20 90 60 L85 150 H35Z M105 55 Q135 15 165 55 L160 150 H110Z M180 60 Q210 20 230 60 L225 150 H185Z%22 fill=%22%23f5efe3%22 stroke=%22%23514238%22 stroke-width=%223%22/%3E%3C/svg%3E", alt: "Vestali presso il tempio di Vesta" },
     arvali: { src: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20260%22%3E%3Crect%20width%3D%22360%22%20height%3D%22260%22%20fill%3D%22%23eee8d9%22%2F%3E%3Cg%20stroke%3D%22%23514238%22%20stroke-width%3D%223%22%3E%3Cpath%20fill%3D%22%23d8d0bd%22%20d%3D%22M45%2070q35-28%2070%200l-8%2018H53zM42%2090q38-12%2076%200l13%20118H31zM143%2060q37-28%2074%200l-8%2022h-58zM139%2083q42-12%2082%200l12%20125h-106zM253%2070q35-28%2070%200l-8%2018h-54zM249%2090q38-12%2076%200l13%20118h-102zM112%20176h138l18%2048H94z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%237b2430%22%20stroke-width%3D%228%22%3E%3Cpath%20d%3D%22M72%2091l-12%20117M181%2084l-13%20124M283%2091l-12%20117%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2358703d%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M45%2044q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19M145%2037q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19M255%2044q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M132%20177q48-35%2096%200%22%20fill%3D%22none%22%20stroke%3D%22%238b5a2b%22%20stroke-width%3D%226%22%2F%3E%3Cg%20fill%3D%22%23c89c42%22%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22157%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%22145%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22169%22%20cy%3D%22142%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", alt: "Fratelli arvali durante il rito della semina" }
   };
   const ritualImage = ritualImages[kind] || ritualImages.agonalia;
@@ -335,6 +336,9 @@ function createRitualIntervention(kind) {
   } else if (kind === "arvali") {
     heading.textContent = "La semina del farro è fatta: festeggiamo!";
     paragraph.textContent = "Il flamine Cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi sabini, una coppia di sacerdoti semoni esegue un simile rito propiziatorio.";
+  } else if (kind === "vestales") {
+    heading.textContent = "...gratare, Iliacis turaque pone focis.";
+    paragraph.textContent = "Le vestali purificano la dispensa nel tempio di Vesta sul Palatino, dove sono custoditi i Penati Pubblici. Nelle dimore private, le famiglie offrono sale e farro ai propri Penati. Agli incroci stradali si lasciano fiori e ghirlande per i Lari.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
@@ -550,6 +554,7 @@ function makeEventCard(event, upcoming = false) {
   else if (event.title.trim() === "Sementina / Paganalia") {
     card.append(createRitualIntervention("arvali"));
   }
+  else if (event.title.trim() === "Penatis") card.append(createRitualIntervention("vestales"));
   containerSafeSource(card, event);
   return card;
 }
@@ -564,6 +569,7 @@ function addRecurringAgonalia(events) {
     generated.push({ date: recurringDate, endDate, title: "Sementina / Paganalia", category: "Calendario romano", description: "", recurring: true });
   }
   events.forEach(event => {
+    if (event.title === "Novilunio" && event.category === "Fase lunare" && getLunarYearInfo(parseEventDate(event.date)).index === 11 && !events.some(existing => existing.title === "Penatis" && existing.date === event.date)) generated.push({ date: event.date, time: event.time, title: "Penatis", category: "Calendario romano", description: "", recurring: true });
     if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
     const lunar = getLunarYearInfo(parseEventDate(event.date));
     if (lunar.index !== 11) return;
@@ -609,6 +615,7 @@ async function showEvents(todayKey, lunar) {
     const events = await response.json();
     const validEvents = events.filter(event => /^\d{4}-\d{2}-\d{2}$/.test(event.date));
     const sorted = addRecurringAgonalia(validEvents);
+    sorted.forEach(event => { if (event.category === "Fase lunare" && event.title === "Novilunio") event.title = "Interlunium"; });
 
     renderLunarAnnouncement(lunar, sorted);
     todayContainer.replaceChildren();
