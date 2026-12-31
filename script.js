@@ -240,7 +240,7 @@ function renderLunarAnnouncement(lunar, events) {
       const item = document.createElement("p");
       item.className = "lunar-event";
       const date = document.createElement("strong");
-      date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+      date.textContent = (event.endDate ? formatEventDate(event.date) + " – " + formatEventDate(event.endDate) : formatEventDate(event.date)) + (event.time ? " · " + event.time : "");
       const title = document.createElement("span");
       title.textContent = event.title;
       item.append(date, title);
@@ -263,7 +263,7 @@ function renderLunarAnnouncement(lunar, events) {
       const item = document.createElement("p");
       item.className = "lunar-event";
       const date = document.createElement("strong");
-      date.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+      date.textContent = (event.endDate ? formatEventDate(event.date) + " – " + formatEventDate(event.endDate) : formatEventDate(event.date)) + (event.time ? " · " + event.time : "");
       const title = document.createElement("span");
       title.textContent = event.title;
       item.append(date, title);
@@ -333,7 +333,7 @@ function createRitualIntervention(kind) {
     heading.textContent = "Antevorta e Postvorta!";
     paragraph.textContent = "Il flamine Carmentale rinnova le offerte di miele, latte e vino a Carmenta presso il sacello di lei sul Capitolio. Le signore di alto rango sfilano orgogliosamente per l'Urbe in risció (lat. carpenta).";
   } else if (kind === "arvali") {
-    heading.textContent = "La semina del farro è conclusa!";
+    heading.textContent = "La semina del farro è fatta: festeggiamo!";
     paragraph.textContent = "Il flamine cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi, una coppia di sacerdoti semoni esegue il medesimo rito.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
@@ -480,7 +480,7 @@ function makeEventCard(event, upcoming = false) {
   if (upcoming) {
     const when = document.createElement("div");
     when.className = "upcoming-when";
-    when.textContent = formatEventDate(event.date) + (event.time ? " · " + event.time : "");
+    when.textContent = (event.endDate ? formatEventDate(event.date) + " – " + formatEventDate(event.endDate) : formatEventDate(event.date)) + (event.time ? " · " + event.time : "");
 
     const details = document.createElement("div");
     const category = document.createElement("p");
@@ -553,11 +553,10 @@ function addRecurringAgonalia(events) {
   const generated = [];
   const referenceYear = Number(zonedDateKey(window.currentCalendarDate || new Date()).slice(0, 4));
   for (let year = referenceYear - 1; year <= referenceYear + 3; year++) {
-    for (let day = 24; day <= 26; day++) {
-      const recurringDate = `${year}-01-${String(day).padStart(2, "0")}`;
-      if (events.some(existing => existing.title === "Sementina / Paganalia" && existing.date === recurringDate)) continue;
-      generated.push({ date: recurringDate, title: "Sementina / Paganalia", category: "Calendario romano", description: "", recurring: true });
-    }
+    const recurringDate = `${year}-01-24`;
+    const endDate = `${year}-01-26`;
+    if (events.some(existing => existing.title === "Sementina / Paganalia" && existing.date === recurringDate)) continue;
+    generated.push({ date: recurringDate, endDate, title: "Sementina / Paganalia", category: "Calendario romano", description: "", recurring: true });
   }
   events.forEach(event => {
     if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
@@ -608,7 +607,7 @@ async function showEvents(todayKey, lunar) {
 
     renderLunarAnnouncement(lunar, sorted);
     todayContainer.replaceChildren();
-    const todaysEvents = sorted.filter(event => event.date === todayKey);
+    const todaysEvents = sorted.filter(event => event.date <= todayKey && (event.endDate || event.date) >= todayKey).sort((a, b) => Number(a.title === "Sementina / Paganalia") - Number(b.title === "Sementina / Paganalia"));
     if (todaysEvents.length === 0) {
       const message = document.createElement("p");
       message.className = "empty-state";
@@ -619,7 +618,7 @@ async function showEvents(todayKey, lunar) {
     }
 
     upcomingContainer.replaceChildren();
-    const upcoming = sorted.filter(event => event.date > todayKey).slice(0, 10);
+    const upcoming = sorted.filter(event => (event.endDate || event.date) >= todayKey && event.date > todayKey).slice(0, 10);
     if (upcoming.length === 0) {
       const message = document.createElement("p");
       message.className = "empty-state";
