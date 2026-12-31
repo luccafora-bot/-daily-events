@@ -569,7 +569,7 @@ function addRecurringAgonalia(events) {
     generated.push({ date: recurringDate, endDate, title: "Sementina / Paganalia", category: "Calendario romano", description: "", recurring: true });
   }
   events.forEach(event => {
-    if (event.title === "Novilunio" && event.category === "Fase lunare" && getLunarYearInfo(parseEventDate(event.date)).index === 11 && !events.some(existing => existing.title === "Penatis" && existing.date === event.date)) generated.push({ date: event.date, time: event.time, title: "Penatis", category: "Calendario romano", description: "", recurring: true });
+    if (event.title === "Novilunio" && event.category === "Fase lunare" && getLunarYearInfo(parseEventDate(event.date)).index === 11 && !events.some(existing => existing.title === "Penatis" && existing.date === event.date)) generated.push({ date: event.date, title: "Penatis", category: "Calendario romano", description: "", recurring: true });
     if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
     const lunar = getLunarYearInfo(parseEventDate(event.date));
     if (lunar.index !== 11) return;
