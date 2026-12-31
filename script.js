@@ -334,7 +334,7 @@ function createRitualIntervention(kind) {
     paragraph.textContent = "Il flamine Carmentale rinnova le offerte di miele, latte e vino a Carmenta presso il sacello di lei sul Capitolio. Le signore di alto rango sfilano orgogliosamente per l'Urbe in risció (lat. carpenta).";
   } else if (kind === "arvali") {
     heading.textContent = "La semina del farro è fatta: festeggiamo!";
-    paragraph.textContent = "Il flamine cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi, una coppia di sacerdoti semoni esegue il medesimo rito.";
+    paragraph.textContent = "Il flamine Cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi sabini, una coppia di sacerdoti semoni esegue un simile rito propiziatorio.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
