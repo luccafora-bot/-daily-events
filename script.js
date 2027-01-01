@@ -299,7 +299,7 @@ function formatEventDate(dateKey) {
   }).format(parseEventDate(dateKey));
 }
 
-function createMemorialIntervention(kind, feralia = false) {
+function createMemorialIntervention(kind, feralia = false, firstDay = false) {
   const section = document.createElement("section");
   section.className = "ritual-intervention memorial-intervention";
   const figure = document.createElement("div");
@@ -314,7 +314,7 @@ function createMemorialIntervention(kind, feralia = false) {
     heading.textContent = feralia ? "Feralia" : "Diis Manibus";
     paragraph.textContent = feralia
       ? "Con un rito pubblico si ammansiscono i mani insoddisfatti e si invoca Tacita perché li riconduca nel Sottomondo. I templi restano chiusi, i fuochi e le fiaccole spente, non si eseguono altri riti che quelli prescritti, non si ostentano le cariche pubbliche. Alcune donne si riuniscono presso la tana di un topo a masticare fave nere e ubriacarsi in cerchio perché Tacita dissipi le malelingue."
-      : "Le famiglie portano offerte di pane, sale, vino e fiori ai mani dei loro defunti e antenati.";
+      : (firstDay ? "Presso la tomba di Tarpeia, una vestale celebra il rito per gli antenati comuni dell'Urbe. " : "") + "Le famiglie portano offerte di pane, sale, vino e fiori ai mani dei loro defunti e antenati.";
   } else {
     image.src = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20300%22%3E%3Crect%20width%3D%22520%22%20height%3D%22300%22%20fill%3D%22%23e9dfc9%22%2F%3E%3Cpath%20d%3D%22M0%20225h520v75H0z%22%20fill%3D%22%236b4530%22%2F%3E%3Cpath%20d%3D%22M25%20160h470v28H25z%22%20fill%3D%22%23a77c4d%22%2F%3E%3Cpath%20d%3D%22M55%20188v92M465%20188v92%22%20stroke%3D%22%23704b30%22%20stroke-width%3D%2216%22%2F%3E%3Cellipse%20cx%3D%22260%22%20cy%3D%22140%22%20rx%3D%2275%22%20ry%3D%2230%22%20fill%3D%22%23d9ad65%22%20stroke%3D%22%239b6937%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%236b273e%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22137%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%22125%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22140%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%22140%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22126%22%20r%3D%2218%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E";
     image.alt = "Tavola imbandita per una riunione familiare";
@@ -565,12 +565,8 @@ function makeEventCard(event, upcoming = false) {
   } else if (event.title.trim() === "Parentalia") {
     const displayedDate = zonedDateKey(window.currentCalendarDate || new Date());
     const isFeralia = displayedDate === event.feraliaDate;
-    card.append(createMemorialIntervention("parentalia", isFeralia));
-    if (!isFeralia) {
-      const ancestors = document.createElement("p");
-      ancestors.textContent = "Presso la tomba di Tarpeia, una vestale celebra il rito per gli antenati comuni dell'Urbe.";
-      card.append(ancestors);
-    }
+    const isFirstDay = displayedDate === event.date;
+    card.append(createMemorialIntervention("parentalia", isFeralia, isFirstDay));
   } else if (event.title.trim() === "Caristia") {
     card.append(createMemorialIntervention("caristia"));
   } else if (event.title.trim() === "Kalendæ") {
@@ -629,6 +625,17 @@ function addRecurringAgonalia(events) {
           endDate: feraliaDate,
           feraliaDate,
           title: "Parentalia",
+          category: "Calendario romano",
+          description: "",
+          recurring: true
+        });
+      }
+      const caristiaDate = addDaysToKey(event.date, 9);
+      if (!events.some(existing => existing.title === "Caristia" && existing.date === caristiaDate) &&
+          !generated.some(existing => existing.title === "Caristia" && existing.date === caristiaDate)) {
+        generated.push({
+          date: caristiaDate,
+          title: "Caristia",
           category: "Calendario romano",
           description: "",
           recurring: true
