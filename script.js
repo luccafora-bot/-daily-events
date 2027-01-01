@@ -719,7 +719,7 @@ async function showEvents(todayKey, lunar) {
   } catch (error) {
     const message = document.createElement("p");
     message.className = "empty-state error-state";
-    message.textContent = "Non riesco a caricare l’archivio degli eventi. Controlla events.json.";
+    message.textContent = "Errore caricamento eventi: " + (error && error.message ? error.message : String(error));
     todayContainer.replaceChildren(message);
     upcomingContainer.replaceChildren();
     console.error(error);
