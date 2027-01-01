@@ -299,6 +299,32 @@ function formatEventDate(dateKey) {
   }).format(parseEventDate(dateKey));
 }
 
+function createMemorialIntervention(kind) {
+  const section = document.createElement("section");
+  section.className = "ritual-intervention memorial-intervention";
+  const figure = document.createElement("div");
+  figure.className = "ritual-figure";
+  const image = document.createElement("img");
+  const copy = document.createElement("div");
+  const heading = document.createElement("h4");
+  const paragraph = document.createElement("p");
+  if (kind === "parentalia") {
+    image.src = "parentalia-altari.jpg";
+    image.alt = "Altari funerari romani ornati con ghirlande e fiori viola";
+    heading.textContent = "Diis Manibus";
+    paragraph.textContent = "Le famiglie portano offerte di pane, sale, vino e fiori ai mani dei loro defunti e antenati. I templi restano chiusi, i fuochi e le fiaccole spente, non si eseguono altri riti che quelli prescritti, non si ostentano le cariche pubbliche.";
+  } else {
+    image.src = "caristia-tavola.png";
+    image.alt = "Tavola imbandita con pane, frutta, vino e offerte familiari";
+    heading.textContent = "";
+    paragraph.textContent = "Le famiglie cercano di appianare i contrasti interni. Si fanno regali ai parenti vivi e offerte ai Lari familiari.";
+  }
+  figure.append(image);
+  copy.append(heading, paragraph);
+  section.append(figure, copy);
+  return section;
+}
+
 function createRitualIntervention(kind) {
   const intervention = document.createElement("section");
   intervention.className = "ritual-intervention " + (kind === "flamen" ? "flamen-intervention" : "reges-intervention");
@@ -531,6 +557,23 @@ function makeEventCard(event, upcoming = false) {
   }
   if (event.category === "Fase lunare" && event.title.trim() === "Eidus") {
     card.append(createRitualIntervention("flamen"));
+    if (getLunarYearInfo(parseEventDate(event.date)).index === 12) {
+      const ancestors = document.createElement("p");
+      ancestors.textContent = "Presso la tomba di Tarpeia, una vestale celebra il rito per gli antenati comuni dell'Urbe.";
+      card.append(ancestors);
+    }
+  } else if (event.title.trim() === "Parentali a") {
+    card.append(createMemorialIntervention("parentalia"));
+    const selectedKey = zonedDateKey(window.currentCalendarDate || new Date());
+    if (selectedKey === event.feraliaDate) {
+      const feraliaHeading = document.createElement("h4");
+      feraliaHeading.textContent = "Feralia";
+      const feraliaText = document.createElement("p");
+      feraliaText.textContent = "Con un rito pubblico si ammansiscono i mani insoddisfatti e si invoca Tacita perché li riconduca nel Sottomondo. Alcune donne si ritrovano in privato presso la tana di un topo a masticare fave nere e ubriacarsi in cerchio perché Tacita dissipi le malelingue.";
+      card.append(feraliaHeading, feraliaText);
+    }
+  } else if (event.title.trim() === "Caristia") {
+    card.append(createMemorialIntervention("caristia"));
   } else if (event.title.trim() === "Kalendæ") {
     card.append(createRitualIntervention("reges"));
     const kalendaeLuna = getLunarYearInfo(parseEventDate(event.date)).index;
@@ -578,6 +621,30 @@ function addRecurringAgonalia(events) {
     if (event.title === "Novilunio" && event.category === "Fase lunare" && getLunarYearInfo(parseEventDate(event.date)).index === 11 && !events.some(existing => existing.title === "Penatis" && existing.date === event.date)) generated.push({ date: event.date, title: "Penatis", category: "Calendario romano", description: "", recurring: true });
     if (event.title !== "Eidus" || event.category !== "Fase lunare") return;
     const lunar = getLunarYearInfo(parseEventDate(event.date));
+    if (lunar.index === 12) {
+      const feraliaDate = addDaysToKey(event.date, 8);
+      const caristiaDate = addDaysToKey(event.date, 9);
+      if (!events.some(existing => existing.title === "Parentali a" && existing.date === event.date)) {
+        generated.push({
+          date: event.date,
+          endDate: feraliaDate,
+          feraliaDate,
+          title: "Parentali a",
+          category: "Calendario romano",
+          description: "",
+          recurring: true
+        });
+      }
+      if (!events.some(existing => existing.title === "Caristia" && existing.date === caristiaDate)) {
+        generated.push({
+          date: caristiaDate,
+          title: "Caristia",
+          category: "Calendario romano",
+          description: "",
+          recurring: true
+        });
+      }
+    }
     if (lunar.index !== 11) return;
     [
       { title: "Agonalia Ianuarias", daysBefore: 4 },
