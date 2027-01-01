@@ -635,15 +635,6 @@ function addRecurringAgonalia(events) {
           });
         }
       }
-      if (!events.some(existing => existing.title === "Caristia" && existing.date === caristiaDate)) {
-        generated.push({
-          date: caristiaDate,
-          title: "Caristia",
-          category: "Calendario romano",
-          description: "",
-          recurring: true
-        });
-      }
     }
     if (lunar.index !== 11) return;
     [
