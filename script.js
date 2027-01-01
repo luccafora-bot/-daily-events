@@ -563,8 +563,10 @@ function makeEventCard(event, upcoming = false) {
 
     }
   } else if (event.title.trim() === "Parentalia") {
-    card.append(createMemorialIntervention("parentalia", Boolean(event.feralia)));
-    if (event.firstParentaliaDay) {
+    const displayedDate = zonedDateKey(window.currentCalendarDate || new Date());
+    const isFeralia = displayedDate === event.feraliaDate;
+    card.append(createMemorialIntervention("parentalia", isFeralia));
+    if (!isFeralia) {
       const ancestors = document.createElement("p");
       ancestors.textContent = "Presso la tomba di Tarpeia, una vestale celebra il rito per gli antenati comuni dell'Urbe.";
       card.append(ancestors);
@@ -620,20 +622,17 @@ function addRecurringAgonalia(events) {
     const lunar = getLunarYearInfo(parseEventDate(event.date));
     if (lunar.index === 12) {
       const feraliaDate = addDaysToKey(event.date, 8);
-      for (let day = 0; day < 9; day++) {
-        const parentaliaDate = addDaysToKey(event.date, day);
-        if (!events.some(existing => existing.title === "Parentalia" && existing.date === parentaliaDate) &&
-            !generated.some(existing => existing.title === "Parentalia" && existing.date === parentaliaDate)) {
-          generated.push({
-            date: parentaliaDate,
-            feralia: day === 8,
-            firstParentaliaDay: day === 0,
-            title: "Parentalia",
-            category: "Calendario romano",
-            description: "",
-            recurring: true
-          });
-        }
+      if (!events.some(existing => existing.title === "Parentalia" && existing.date === event.date) &&
+          !generated.some(existing => existing.title === "Parentalia" && existing.date === event.date)) {
+        generated.push({
+          date: event.date,
+          endDate: feraliaDate,
+          feraliaDate,
+          title: "Parentalia",
+          category: "Calendario romano",
+          description: "",
+          recurring: true
+        });
       }
     }
     if (lunar.index !== 11) return;
