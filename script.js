@@ -562,12 +562,12 @@ function makeEventCard(event, upcoming = false) {
     }
   } else if (event.title.trim() === "Parentalia") {
     card.append(createMemorialIntervention("parentalia"));
-    if (event.date === event.feraliaDate) {
+    if (event.feralia) {
       const feraliaHeading = card.querySelector(".memorial-intervention h4");
       const feraliaText = card.querySelector(".memorial-intervention p");
       if (feraliaHeading) feraliaHeading.textContent = "Feralia";
       if (feraliaText) feraliaText.textContent = "Con un rito pubblico si ammansiscono i mani insoddisfatti e si invoca Tacita perché li riconduca nel Sottomondo. I templi restano chiusi, i fuochi e le fiaccole spente, non si eseguono altri riti che quelli prescritti, non si ostentano le cariche pubbliche. Alcune donne si riuniscono presso la tana di un topo a masticare fave nere e ubriacarsi in cerchio perché Tacita dissipi le malelingue.";
-    } else {
+    } else if (event.firstParentaliaDay) {
       const ancestors = document.createElement("p");
       ancestors.textContent = "Presso la tomba di Tarpeia, una vestale celebra il rito per gli antenati comuni dell'Urbe.";
       card.append(ancestors);
@@ -623,17 +623,20 @@ function addRecurringAgonalia(events) {
     const lunar = getLunarYearInfo(parseEventDate(event.date));
     if (lunar.index === 12) {
       const feraliaDate = addDaysToKey(event.date, 8);
-      const caristiaDate = addDaysToKey(event.date, 9);
-      if (!events.some(existing => existing.title === "Parentali a" && existing.date === event.date)) {
-        generated.push({
-          date: event.date,
-          endDate: feraliaDate,
-          feraliaDate,
-          title: "Parentali a",
-          category: "Calendario romano",
-          description: "",
-          recurring: true
-        });
+      for (let day = 0; day < 9; day++) {
+        const parentaliaDate = addDaysToKey(event.date, day);
+        if (!events.some(existing => existing.title === "Parentalia" && existing.date === parentaliaDate) &&
+            !generated.some(existing => existing.title === "Parentalia" && existing.date === parentaliaDate)) {
+          generated.push({
+            date: parentaliaDate,
+            feralia: day === 8,
+            firstParentaliaDay: day === 0,
+            title: "Parentalia",
+            category: "Calendario romano",
+            description: "",
+            recurring: true
+          });
+        }
       }
       if (!events.some(existing => existing.title === "Caristia" && existing.date === caristiaDate)) {
         generated.push({
