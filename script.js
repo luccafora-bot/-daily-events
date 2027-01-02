@@ -276,18 +276,16 @@ function renderLunarAnnouncement(lunar, events) {
     curioSection = document.createElement("section");
     curioSection.id = "curio-announcement";
     curioSection.className = "lunar-announcement sacra-announcement";
-    curioSection.innerHTML = '<div class="pontifex-figure rex-figure"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 180%22%3E%3Crect width=%22240%22 height=%22180%22 fill=%22%23eee8d9%22/%3E%3Cpath d=%22M55 50h130v15H55zM70 65h100v105H70z%22 fill=%22%23b8a98d%22 stroke=%22%23514238%22 stroke-width=%224%22/%3E%3Cpath d=%22M90 110q30-50 60 0v30H90z%22 fill=%22%23d5b56c%22/%3E%3C/svg%3E" alt="Curio Massimo presso un altare di Fornax"></div><div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL CURIO MAXIMUS</p><h2 id="curio-title">Fornacalia</h2><p id="curio-text" class="juno-blessing"></p></div>';
+    curioSection.innerHTML = '<div class="pontifex-figure rex-figure"><img src="curio.png" alt="Curio Massimo presso un altare di Fornax"></div><div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL CURIO MAXIMUS</p><h2 id="curio-title">Fornacalia</h2><p id="curio-text" class="juno-blessing"></p></div>';
     const sacra = document.getElementById("sacra-announcement");
     sacra.insertAdjacentElement("afterend", curioSection);
   }
   const curioTitle = document.getElementById("curio-title");
   const curioText = document.getElementById("curio-text");
-  const isTwelfthNonae = events.some(event => {
+  const isTwelfthNonae = lunar.index === 12 && events.some(event => {
     const title = event.title.trim().toLocaleLowerCase("it");
-    return event.category === "Fase lunare" &&
-      (title === "nonæ" || title === "nonae" || title === "nona") &&
-      event.date === todayKey &&
-      getLunarYearInfo(parseEventDate(event.date)).index === 12;
+    return (title === "nonæ" || title === "nonae" || title === "nona") &&
+      event.date === todayKey;
   });
   curioSection.hidden = !isTwelfthNonae;
   if (isTwelfthNonae) {
