@@ -394,8 +394,8 @@ function createRitualIntervention(kind) {
     heading.textContent = "...gratare, Iliacis turaque pone focis.";
     paragraph.textContent = "Le vestali purificano la dispensa nel tempio di Vesta sul Palatino, dove sono custoditi i Penati Pubblici. Nelle dimore private, le famiglie offrono sale e farro ai propri Penati. Agli incroci stradali si lasciano fiori e ghirlande per i Lari.";
   } else if (kind === "quirinal") {
-    heading.textContent = "...";
-    paragraph.textContent = "il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo e celebrare Fornax .";
+    heading.textContent = "Tura ferant placentque novum pia turba Quirinum";
+    paragraph.textContent = "Il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo. Poi chiude le celebrazioni per Fornax con coloro che non rientrano in alcuna curia.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
