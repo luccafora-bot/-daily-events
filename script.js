@@ -276,7 +276,7 @@ function renderLunarAnnouncement(lunar, events) {
     curioSection = document.createElement("section");
     curioSection.id = "curio-announcement";
     curioSection.className = "lunar-announcement sacra-announcement";
-    curioSection.innerHTML = '<div class="pontifex-figure rex-figure"><img src="curio.png" alt="Curio Massimo presso un altare di Fornax"></div><div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL CURIO MAXIMUS</p><h2 id="curio-title">Fornacalia</h2><p id="curio-text" class="juno-blessing"></p></div>';
+    curioSection.innerHTML = '<div class="pontifex-figure rex-figure"><img src="curio.png" alt="Curio Massimo presso un altare di Fornax"></div><div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL CURIO MASSIMO</p><h2 id="curio-title">Fornacalia</h2><p id="curio-text" class="juno-blessing"></p></div>';
     const sacra = document.getElementById("sacra-announcement");
     sacra.insertAdjacentElement("afterend", curioSection);
   }
@@ -290,7 +290,7 @@ function renderLunarAnnouncement(lunar, events) {
   curioSection.hidden = !isTwelfthNonae;
   if (isTwelfthNonae) {
     curioTitle.textContent = "Fornacalia";
-    curioText.textContent = "Il curio massimo annuncia il momento di celebrare Fornax con offerte di farro. Ognuno si rivolga alla propria curia che deciderà il giorno esatto della celebrazione. Gli stolti come te che non sanno a quale curia appartengono, celebrino per ultimi durante i Quirinalia!";
+    curioText.textContent = "Il curio annuncia il momento di celebrare Fornax con offerte di farro. Ognuno si rivolga alla propria curia, che deciderà il giorno esatto della celebrazione. Gli stolti come te, che non sanno a quale curia appartengono, celebrino per ultimi durante i Quirinalia!";
   }
 
 }
@@ -395,7 +395,7 @@ function createRitualIntervention(kind) {
     paragraph.textContent = "Le vestali purificano la dispensa nel tempio di Vesta sul Palatino, dove sono custoditi i Penati Pubblici. Nelle dimore private, le famiglie offrono sale e farro ai propri Penati. Agli incroci stradali si lasciano fiori e ghirlande per i Lari.";
   } else if (kind === "quirinal") {
     heading.textContent = "Tura ferant placentque novum pia turba Quirinum";
-    paragraph.textContent = "Il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo. Poi chiude le celebrazioni per Fornax con coloro che non rientrano in alcuna curia.";
+    paragraph.textContent = "Il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo. Poi esegue le ultime celebrazioni per Fornax con coloro che non rientrano in alcuna curia, facendo offerta di farro.";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
