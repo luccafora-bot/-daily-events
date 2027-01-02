@@ -271,17 +271,26 @@ function renderLunarAnnouncement(lunar, events) {
     });
   }
   // Annuncio del Curio Maximus: esclusivamente alle Nonae della Dodicesima Luna.
-  const curioSection = document.getElementById("curio-announcement");
+  let curioSection = document.getElementById("curio-announcement");
+  if (!curioSection) {
+    curioSection = document.createElement("section");
+    curioSection.id = "curio-announcement";
+    curioSection.className = "lunar-announcement sacra-announcement";
+    curioSection.innerHTML = '<div class="pontifex-figure rex-figure"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 180%22%3E%3Crect width=%22240%22 height=%22180%22 fill=%22%23eee8d9%22/%3E%3Cpath d=%22M55 50h130v15H55zM70 65h100v105H70z%22 fill=%22%23b8a98d%22 stroke=%22%23514238%22 stroke-width=%224%22/%3E%3Cpath d=%22M90 110q30-50 60 0v30H90z%22 fill=%22%23d5b56c%22/%3E%3C/svg%3E" alt="Curio Massimo presso un altare di Fornax"></div><div class="announcement-copy"><p class="eyebrow">ANNUNCIO DEL CURIO MAXIMUS</p><h2 id="curio-title">Fornacalia</h2><p id="curio-text" class="juno-blessing"></p></div>';
+    const sacra = document.getElementById("sacra-announcement");
+    sacra.insertAdjacentElement("afterend", curioSection);
+  }
   const curioTitle = document.getElementById("curio-title");
   const curioText = document.getElementById("curio-text");
-  const isTwelfthNonae = events.some(event =>
-    event.category === "Fase lunare" &&
-    event.title.trim().toLocaleLowerCase("it") === "nonæ" &&
-    event.date === todayKey &&
-    getLunarYearInfo(parseEventDate(event.date)).index === 12
-  );
-  if (curioSection) curioSection.hidden = !isTwelfthNonae;
-  if (isTwelfthNonae && curioTitle && curioText) {
+  const isTwelfthNonae = events.some(event => {
+    const title = event.title.trim().toLocaleLowerCase("it");
+    return event.category === "Fase lunare" &&
+      (title === "nonæ" || title === "nonae" || title === "nona") &&
+      event.date === todayKey &&
+      getLunarYearInfo(parseEventDate(event.date)).index === 12;
+  });
+  curioSection.hidden = !isTwelfthNonae;
+  if (isTwelfthNonae) {
     curioTitle.textContent = "Fornacalia";
     curioText.textContent = "Il curio massimo annuncia il momento di celebrare Fornax con offerte di farro. Ognuno si rivolga alla propria curia che deciderà il giorno esatto della celebrazione. Gli stolti come te che non sanno a quale curia appartengono, celebrino per ultimi durante i Quirinalia!";
   }
@@ -354,6 +363,7 @@ function createRitualIntervention(kind) {
     agonalia: { src: "rex.png", alt: "Re dei Sacra durante il rito degli Agonalia Ianuarias" },
     carmentale: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" },
     carmentaleII: { src: "flamine-carmentale.png", alt: "Flamine Carmentale" },
+    quirinal: { src: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 180%22%3E%3Crect width=%22240%22 height=%22180%22 fill=%22%23eee8d9%22/%3E%3Cpath d=%22M70 45q50-35 100 0l-10 20H80z%22 fill=%22%23d8d0bd%22 stroke=%22%23514238%22 stroke-width=%223%22/%3E%3Cpath d=%22M80 65h80l15 100H65z%22 fill=%22%23f5efe3%22 stroke=%22%23514238%22 stroke-width=%223%22/%3E%3Cpath d=%22M90 85h60v70H90z%22 fill=%22%237b2430%22/%3E%3C/svg%3E", alt: "Flamine Quirinale in veste rituale" },
     vestales: { src: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 180%22%3E%3Crect width=%22240%22 height=%22180%22 fill=%22%23eee8d9%22/%3E%3Cpath d=%22M30 60 Q60 20 90 60 L85 150 H35Z M105 55 Q135 15 165 55 L160 150 H110Z M180 60 Q210 20 230 60 L225 150 H185Z%22 fill=%22%23f5efe3%22 stroke=%22%23514238%22 stroke-width=%223%22/%3E%3C/svg%3E", alt: "Vestali presso il tempio di Vesta" },
     arvali: { src: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20260%22%3E%3Crect%20width%3D%22360%22%20height%3D%22260%22%20fill%3D%22%23eee8d9%22%2F%3E%3Cg%20stroke%3D%22%23514238%22%20stroke-width%3D%223%22%3E%3Cpath%20fill%3D%22%23d8d0bd%22%20d%3D%22M45%2070q35-28%2070%200l-8%2018H53zM42%2090q38-12%2076%200l13%20118H31zM143%2060q37-28%2074%200l-8%2022h-58zM139%2083q42-12%2082%200l12%20125h-106zM253%2070q35-28%2070%200l-8%2018h-54zM249%2090q38-12%2076%200l13%20118h-102zM112%20176h138l18%2048H94z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%237b2430%22%20stroke-width%3D%228%22%3E%3Cpath%20d%3D%22M72%2091l-12%20117M181%2084l-13%20124M283%2091l-12%20117%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2358703d%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M45%2044q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19M145%2037q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19M255%2044q20-28%2042%200m-18-8q-4-17-16-20m20%2020q8-18%2019-19%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M132%20177q48-35%2096%200%22%20fill%3D%22none%22%20stroke%3D%22%238b5a2b%22%20stroke-width%3D%226%22%2F%3E%3Cg%20fill%3D%22%23c89c42%22%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22157%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%22145%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22169%22%20cy%3D%22142%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", alt: "Fratelli arvali durante il rito della semina" }
   };
@@ -582,6 +592,11 @@ function makeEventCard(event, upcoming = false) {
     const isFeralia = displayedDate === event.feraliaDate;
     const isFirstDay = displayedDate === event.date;
     card.append(createMemorialIntervention("parentalia", isFeralia, isFirstDay));
+  } else if (event.title.trim() === "Quirinalia") {
+    card.append(createRitualIntervention("quirinal"));
+    const quirinalText = document.createElement("p");
+    quirinalText.textContent = "il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo e celebrare Fornax .";
+    card.append(quirinalText);
   } else if (event.title.trim() === "Caristia") {
     card.append(createMemorialIntervention("caristia"));
   } else if (event.title.trim() === "Kalendæ") {
@@ -644,6 +659,11 @@ function addRecurringAgonalia(events) {
           description: "",
           recurring: true
         });
+      }
+      const quirinaliaDate = addDaysToKey(event.date, 4);
+      if (!events.some(existing => existing.title === "Quirinalia" && existing.date === quirinaliaDate) &&
+          !generated.some(existing => existing.title === "Quirinalia" && existing.date === quirinaliaDate)) {
+        generated.push({ date: quirinaliaDate, title: "Quirinalia", category: "Calendario romano", description: "", recurring: true });
       }
       const caristiaDate = addDaysToKey(event.date, 9);
       if (!events.some(existing => existing.title === "Caristia" && existing.date === caristiaDate) &&
