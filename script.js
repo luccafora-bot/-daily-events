@@ -270,6 +270,21 @@ function renderLunarAnnouncement(lunar, events) {
       sacraList.append(item);
     });
   }
+  // Annuncio del Curio Maximus: esclusivamente alle Nonae della Dodicesima Luna.
+  const curioSection = document.getElementById("curio-announcement");
+  const curioTitle = document.getElementById("curio-title");
+  const curioText = document.getElementById("curio-text");
+  const isTwelfthNonae = events.some(event =>
+    event.category === "Fase lunare" &&
+    event.title.trim().toLocaleLowerCase("it") === "nonæ" &&
+    event.date === todayKey &&
+    getLunarYearInfo(parseEventDate(event.date)).index === 12
+  );
+  if (curioSection) curioSection.hidden = !isTwelfthNonae;
+  if (isTwelfthNonae && curioTitle && curioText) {
+    curioTitle.textContent = "Fornacalia";
+    curioText.textContent = "Il curio massimo annuncia il momento di celebrare Fornax con offerte di farro. Ognuno si rivolga alla propria curia che deciderà il giorno esatto della celebrazione. Gli stolti come te che non sanno a quale curia appartengono, celebrino per ultimi durante i Quirinalia!";
+  }
 
 }
 function formatFullGregorianDate(date) {
@@ -318,7 +333,7 @@ function createMemorialIntervention(kind, feralia = false, firstDay = false) {
   } else {
     image.src = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20300%22%3E%3Crect%20width%3D%22520%22%20height%3D%22300%22%20fill%3D%22%23e9dfc9%22%2F%3E%3Cpath%20d%3D%22M0%20225h520v75H0z%22%20fill%3D%22%236b4530%22%2F%3E%3Cpath%20d%3D%22M25%20160h470v28H25z%22%20fill%3D%22%23a77c4d%22%2F%3E%3Cpath%20d%3D%22M55%20188v92M465%20188v92%22%20stroke%3D%22%23704b30%22%20stroke-width%3D%2216%22%2F%3E%3Cellipse%20cx%3D%22260%22%20cy%3D%22140%22%20rx%3D%2275%22%20ry%3D%2230%22%20fill%3D%22%23d9ad65%22%20stroke%3D%22%239b6937%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%236b273e%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22137%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%22125%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22140%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%22140%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22126%22%20r%3D%2218%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E";
     image.alt = "Tavola imbandita per una riunione familiare";
-    heading.textContent = "";
+    heading.textContent = "Concordia intra familia";
     paragraph.textContent = "Le famiglie cercano di appianare i contrasti interni. Si fanno regali ai parenti vivi e offerte ai Lari familiari.";
   }
   figure.append(image);
