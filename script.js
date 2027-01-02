@@ -351,7 +351,7 @@ function createMemorialIntervention(kind, feralia = false, firstDay = false) {
 
 function createRitualIntervention(kind) {
   const intervention = document.createElement("section");
-  intervention.className = "ritual-intervention " + (kind === "flamen" ? "flamen-intervention" : "reges-intervention");
+  intervention.className = "ritual-intervention " + (kind === "flamen" || kind === "quirinal" ? "flamen-intervention" : "reges-intervention");
   const figure = document.createElement("div");
   figure.className = "ritual-figure";
   const image = document.createElement("img");
@@ -390,9 +390,12 @@ function createRitualIntervention(kind) {
   } else if (kind === "arvali") {
     heading.textContent = "La semina del farro è fatta: festeggiamo!";
     paragraph.textContent = "Il flamine Cereale porta una scrofa gravida al tempio di Dia fuori porta, dove i fratelli arvali la immolano per Cerere e Tellus. Nei pagi sabini, una coppia di sacerdoti semoni esegue un simile rito propiziatorio.";
-  } else if (kind === "vestales") {
+  } else if (kind === "vestales" || kind === "penati") {
     heading.textContent = "...gratare, Iliacis turaque pone focis.";
     paragraph.textContent = "Le vestali purificano la dispensa nel tempio di Vesta sul Palatino, dove sono custoditi i Penati Pubblici. Nelle dimore private, le famiglie offrono sale e farro ai propri Penati. Agli incroci stradali si lasciano fiori e ghirlande per i Lari.";
+  } else if (kind === "quirinal") {
+    heading.textContent = "...";
+    paragraph.textContent = "il flamine Quirinale ascende sul colle dei Quiriti per omaggiare l'apoteosi di Romolo e celebrare Fornax .";
   } else {
     heading.textContent = "Intervento del Re e della Regina dei Sacra";
     paragraph.textContent = "Nella Reggia, la Regina dei Sacra immola una scrofa a Iuno Covella e il Re dei Sacra fa un'offerta di focacce di farro a Ianus Pater.";
